@@ -227,17 +227,27 @@ export function Header() {
               onClick={(e) => e.stopPropagation()}
               className="absolute right-0 top-0 bottom-0 w-[84%] max-w-sm bg-[#FAF7F2] border-l border-[#C59B6D]/45 pt-24 pb-8 px-6 flex flex-col justify-between overflow-y-auto"
             >
-              <div className="space-y-1">
-                {navItems.map((item) => {
+              <div className="space-y-1 divide-y divide-[#C59B6D]/15">
+                {navItems.map((item, idx) => {
                   const active =
                     item.href === "/"
                       ? pathname === "/"
                       : pathname?.startsWith(item.href);
                   return (
-                    <div key={item.href}>
+                    <motion.div
+                      key={item.href}
+                      initial={{ opacity: 0, x: 24 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{
+                        duration: 0.42,
+                        delay: 0.08 + idx * 0.055,
+                        ease: [0.16, 1, 0.3, 1],
+                      }}
+                      className="pt-1 first:pt-0"
+                    >
                       <Link
                         href={item.href}
-                        className={`block rounded-xl px-4 py-3 font-display text-xl transition-colors ${
+                        className={`touch-luxury block rounded-xl px-4 py-3 font-display text-xl transition-colors ${
                           active
                             ? "bg-[#C59B6D]/15 text-[#A67E52]"
                             : "text-[#3A322F] hover:bg-[#C59B6D]/10"
@@ -258,7 +268,7 @@ export function Header() {
                           ))}
                         </div>
                       )}
-                    </div>
+                    </motion.div>
                   );
                 })}
               </div>

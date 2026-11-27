@@ -331,7 +331,7 @@ export function SmartQuoteEstimator({
                             key={svc.id}
                             type="button"
                             onClick={() => toggleService(svc.id)}
-                            className={`group flex items-start gap-3 rounded-2xl border p-3.5 text-left transition-all duration-300 cursor-pointer ${
+                            className={`touch-luxury group flex items-start gap-3 rounded-2xl border p-3.5 text-left transition-all duration-300 cursor-pointer ${
                               checked
                                 ? "border-[#C59B6D] bg-[#C59B6D]/10 shadow-sm"
                                 : "border-[#3A322F]/12 bg-white/75 hover:border-[#C59B6D]/55"

@@ -105,7 +105,7 @@ export function CoreServicesSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.8, delay: idx * 0.12, ease: [0.16, 1, 0.3, 1] }}
-              className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-[#C59B6D]/35 bg-white/80 p-6 sm:p-7 transition-all duration-500 hover:border-[#C59B6D] hover:shadow-[0_24px_50px_-20px_rgba(58,50,47,0.16)]"
+              className="touch-luxury group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-[#C59B6D]/35 bg-white/80 p-6 sm:p-7 transition-all duration-500 hover:border-[#C59B6D] hover:shadow-[0_24px_50px_-20px_rgba(58,50,47,0.16)]"
             >
               <div>
                 {/* Top Number + Preview Visual */}

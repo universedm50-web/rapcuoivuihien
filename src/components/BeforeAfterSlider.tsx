@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { useInView } from "framer-motion";
 import { MoveHorizontal } from "lucide-react";
 import { EditorialMedia } from "./EditorialMedia";
 import type { BeforeAfterPair } from "@/lib/types";
@@ -14,7 +15,42 @@ export function BeforeAfterSlider({
 }) {
   const [position, setPosition] = useState(52);
   const draggingRef = useRef(false);
+  const userInteractedRef = useRef(false);
+  const hasPeekedRef = useRef(false);
   const containerRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(containerRef, { once: true, amount: 0.45 });
+
+  // Auto-Peek Hint: gracefully nudges slider (52% -> 68% -> 34% -> 52%) once scrolled into view
+  useEffect(() => {
+    if (!isInView || hasPeekedRef.current || userInteractedRef.current) return;
+    if (typeof window === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    hasPeekedRef.current = true;
+    const DURATION = 1350;
+    const startTime = performance.now() + 260;
+    let rafId = 0;
+
+    const tick = (now: number) => {
+      if (userInteractedRef.current || draggingRef.current) return;
+      if (now < startTime) {
+        rafId = window.requestAnimationFrame(tick);
+        return;
+      }
+      const p = Math.min(1, (now - startTime) / DURATION);
+      // Smooth sine wave: +16% right, then -18% left, then settle back to 52%
+      const offset = Math.sin(p * Math.PI * 2) * (1 - p * 0.25) * 16;
+      setPosition(52 + offset);
+      if (p < 1) {
+        rafId = window.requestAnimationFrame(tick);
+      } else {
+        setPosition(52);
+      }
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [isInView]);
 
   const updateFromClientX = useCallback((clientX: number) => {
     if (!containerRef.current) return;
@@ -48,6 +84,7 @@ export function BeforeAfterSlider({
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     e.preventDefault();
+    userInteractedRef.current = true;
     draggingRef.current = true;
     try {
       e.currentTarget.setPointerCapture(e.pointerId);

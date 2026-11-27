@@ -21,6 +21,23 @@ export function LookbookHorizontalSection() {
   const trackRef = useRef<HTMLDivElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
   const [activeLightbox, setActiveLightbox] = useState<LightboxItem | null>(null);
+  const [mobileActiveIdx, setMobileActiveIdx] = useState(0);
+
+  const handleMobileScroll = () => {
+    const el = trackRef.current;
+    if (!el || window.innerWidth >= 1024) return;
+    const cardW = el.firstElementChild?.getBoundingClientRect().width ?? 320;
+    const idx = Math.round(el.scrollLeft / (cardW + 20));
+    setMobileActiveIdx(Math.max(0, Math.min(cms.lookbook.length - 1, idx)));
+  };
+
+  const scrollToMobileSlide = (idx: number) => {
+    const el = trackRef.current;
+    if (!el) return;
+    const cardW = el.firstElementChild?.getBoundingClientRect().width ?? 320;
+    el.scrollTo({ left: idx * (cardW + 20), behavior: "smooth" });
+    setMobileActiveIdx(idx);
+  };
 
   // Desktop GSAP ScrollTrigger Pinned Horizontal Lookbook — perfectly centered below fixed header
   useEffect(() => {
@@ -108,28 +125,41 @@ export function LookbookHorizontalSection() {
         {/* Horizontal Editorial Spread Track */}
         <div
           ref={trackRef}
+          onScroll={handleMobileScroll}
           className="flex items-stretch gap-5 sm:gap-7 px-5 sm:px-8 lg:px-14 overflow-x-auto lg:overflow-visible snap-x snap-mandatory lg:snap-none no-scrollbar pb-3 lg:pb-0"
         >
-          {cms.lookbook.map((slide, index) => (
-            <article
-              key={slide.id}
-              data-cursor="view"
-              onClick={() =>
-                setActiveLightbox({
-                  code: slide.code,
-                  title: slide.title,
-                  subtitle: slide.collection,
-                  description: slide.subtitle,
-                  specs: slide.specs,
-                  space: slide.space,
-                  tone: slide.tone,
-                  imageUrl: slide.imageUrl,
-                  placeholderVariant: slide.placeholderVariant,
-                })
-              }
-              className="group relative shrink-0 snap-center w-[84vw] sm:w-[400px] lg:w-[430px] xl:w-[470px] cursor-pointer"
-            >
-              <div className="flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-[#C59B6D]/40 bg-[#FAF7F2] p-3 shadow-md transition-all duration-500 group-hover:border-[#C59B6D] group-hover:shadow-xl">
+          {cms.lookbook.map((slide, index) => {
+            const isMobileFocused = index === mobileActiveIdx;
+            return (
+              <article
+                key={slide.id}
+                data-cursor="view"
+                onClick={() =>
+                  setActiveLightbox({
+                    code: slide.code,
+                    title: slide.title,
+                    subtitle: slide.collection,
+                    description: slide.subtitle,
+                    specs: slide.specs,
+                    space: slide.space,
+                    tone: slide.tone,
+                    imageUrl: slide.imageUrl,
+                    placeholderVariant: slide.placeholderVariant,
+                  })
+                }
+                className={`group relative shrink-0 snap-center w-[84vw] sm:w-[400px] lg:w-[430px] xl:w-[470px] cursor-pointer transition-all duration-400 ${
+                  isMobileFocused
+                    ? "scale-100 opacity-100"
+                    : "scale-[0.94] opacity-75 lg:scale-100 lg:opacity-100"
+                }`}
+              >
+                <div
+                  className={`touch-luxury flex h-full flex-col justify-between overflow-hidden rounded-3xl border bg-[#FAF7F2] p-3 shadow-md transition-all duration-500 group-hover:border-[#C59B6D] group-hover:shadow-xl ${
+                    isMobileFocused
+                      ? "border-[#C59B6D] shadow-lg lg:border-[#C59B6D]/40"
+                      : "border-[#C59B6D]/30"
+                  }`}
+                >
                 <CurtainReveal
                   delay={index * 0.05}
                   className="aspect-[16/10] max-h-[38vh] w-full rounded-2xl"
@@ -170,9 +200,10 @@ export function LookbookHorizontalSection() {
                     {slide.specs}
                   </div>
                 </div>
-              </div>
-            </article>
-          ))}
+                </div>
+              </article>
+            );
+          })}
 
           {/* End-of-catalogue Editorial CTA Card */}
           <div className="shrink-0 snap-center w-[75vw] sm:w-[320px] flex flex-col items-center justify-center rounded-3xl border border-dashed border-[#C59B6D]/60 bg-[#FAF7F2]/75 p-7 text-center">
@@ -196,6 +227,23 @@ export function LookbookHorizontalSection() {
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
+        </div>
+
+        {/* Mobile Luxury Champagne Pagination Dots */}
+        <div className="flex lg:hidden items-center justify-center gap-2 mt-4">
+          {cms.lookbook.map((slide, idx) => (
+            <button
+              key={slide.id}
+              type="button"
+              onClick={() => scrollToMobileSlide(idx)}
+              aria-label={`Xem mẫu Lookbook ${idx + 1}`}
+              className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                idx === mobileActiveIdx
+                  ? "w-7 bg-[#C59B6D]"
+                  : "w-2 bg-[#C59B6D]/35"
+              }`}
+            />
+          ))}
         </div>
 
         {/* Desktop Champagne Scroll Progress Indicator */}

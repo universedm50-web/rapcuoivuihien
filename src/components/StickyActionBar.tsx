@@ -46,25 +46,29 @@ export function StickyActionBar() {
         </a>
       </div>
 
-      {/* Mobile-First Bottom Sticky Bar (Thumb-optimized conversion) */}
-      <div className="sm:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-[#C59B6D]/60 bg-[#FAF7F2]/94 backdrop-blur-xl px-3 py-2.5 shadow-[0_-8px_24px_rgba(58,50,47,0.12)]">
-        <div className="grid grid-cols-2 gap-2.5">
-          <a
-            href={`tel:${cms.brand.hotlineRaw}`}
-            className="btn-shimmer flex items-center justify-center gap-2 rounded-full py-3 text-xs font-semibold uppercase tracking-wider text-[#FAF7F2]"
-          >
-            <Phone className="h-4 w-4" strokeWidth={1.8} />
-            Gọi ngay
-          </a>
-          <a
-            href={zaloHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 rounded-full border border-[#C59B6D] bg-[#3A322F] py-3 text-xs font-semibold uppercase tracking-wider text-[#FAF7F2]"
-          >
-            <MessageCircle className="h-4 w-4 text-[#DFC29D]" strokeWidth={1.8} />
-            Chat Zalo
-          </a>
+      {/* Mobile-First Floating Glass Pill Sticky Bar (Luxury iOS-style floating conversion pill) */}
+      <div className="sm:hidden fixed bottom-3 left-3 right-3 z-40">
+        <div className="glass-luxury-strong rounded-full p-1.5 shadow-[0_14px_38px_-8px_rgba(58,50,47,0.34)]">
+          <div className="grid grid-cols-2 gap-2">
+            <a
+              href={`tel:${cms.brand.hotlineRaw}`}
+              className="btn-shimmer touch-luxury flex items-center justify-center gap-2 rounded-full py-2.5 text-xs font-semibold uppercase tracking-wider text-[#FAF7F2]"
+            >
+              <span className="animate-champagne-pulse flex h-6 w-6 items-center justify-center rounded-full bg-[#FAF7F2]/20">
+                <Phone className="h-3.5 w-3.5" strokeWidth={1.9} />
+              </span>
+              Gọi ngay
+            </a>
+            <a
+              href={zaloHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="touch-luxury flex items-center justify-center gap-2 rounded-full border border-[#C59B6D]/70 bg-[#3A322F] py-2.5 text-xs font-semibold uppercase tracking-wider text-[#FAF7F2]"
+            >
+              <MessageCircle className="h-4 w-4 text-[#DFC29D]" strokeWidth={1.8} />
+              Chat Zalo
+            </a>
+          </div>
         </div>
       </div>
     </>

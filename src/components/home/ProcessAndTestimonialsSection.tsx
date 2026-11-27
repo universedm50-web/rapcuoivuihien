@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
@@ -49,10 +49,27 @@ const PROCESS_STEPS = [
 export function ProcessAndTestimonialsSection() {
   const { cms } = useCms();
   const sliderRef = useRef<HTMLDivElement>(null);
+  const [activeTestimonialIdx, setActiveTestimonialIdx] = useState(0);
 
   const slideBy = (dir: -1 | 1) => {
     if (!sliderRef.current) return;
     sliderRef.current.scrollBy({ left: dir * 420, behavior: "smooth" });
+  };
+
+  const handleTestimonialScroll = () => {
+    const el = sliderRef.current;
+    if (!el) return;
+    const cardW = el.firstElementChild?.getBoundingClientRect().width ?? 340;
+    const idx = Math.round(el.scrollLeft / (cardW + 24));
+    setActiveTestimonialIdx(Math.max(0, Math.min(cms.testimonials.length - 1, idx)));
+  };
+
+  const jumpToTestimonial = (idx: number) => {
+    const el = sliderRef.current;
+    if (!el) return;
+    const cardW = el.firstElementChild?.getBoundingClientRect().width ?? 340;
+    el.scrollTo({ left: idx * (cardW + 24), behavior: "smooth" });
+    setActiveTestimonialIdx(idx);
   };
 
   return (
@@ -158,20 +175,27 @@ export function ProcessAndTestimonialsSection() {
             </div>
           </div>
 
-          {/* Smooth Inertial Swipe Slider (1-hand optimized on mobile) */}
+          {/* Smooth Inertial Swipe Slider (1-hand optimized on mobile with Center-Focus elevation) */}
           <div
             ref={sliderRef}
+            onScroll={handleTestimonialScroll}
             className="flex gap-6 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-4 -mx-5 px-5 sm:mx-0 sm:px-0"
           >
-            {cms.testimonials.map((t, idx) => (
-              <motion.article
-                key={t.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.75, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
-                className="shrink-0 snap-center w-[86vw] sm:w-[430px] flex flex-col justify-between rounded-3xl border border-[#D8A7A7]/50 bg-white/92 p-6 sm:p-8 shadow-[0_14px_40px_-20px_rgba(216,167,167,0.5)]"
-              >
+            {cms.testimonials.map((t, idx) => {
+              const isFocused = idx === activeTestimonialIdx;
+              return (
+                <motion.article
+                  key={t.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.75, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                  className={`touch-luxury shrink-0 snap-center w-[86vw] sm:w-[430px] flex flex-col justify-between rounded-3xl border bg-white/92 p-6 sm:p-8 shadow-[0_14px_40px_-20px_rgba(216,167,167,0.5)] transition-all duration-400 ${
+                    isFocused
+                      ? "scale-100 opacity-100 border-[#C59B6D]/75 sm:border-[#D8A7A7]/50"
+                      : "scale-[0.94] opacity-75 border-[#D8A7A7]/40 sm:scale-100 sm:opacity-100"
+                  }`}
+                >
                 <div>
                   {/* Top couple header + stars */}
                   <div className="flex items-center gap-4 pb-5 border-b border-[#D8A7A7]/25">
@@ -220,7 +244,25 @@ export function ProcessAndTestimonialsSection() {
                     ))}
                   </div>
                 </div>
-              </motion.article>
+                </motion.article>
+              );
+            })}
+          </div>
+
+          {/* Mobile Blush & Champagne Pagination Dots */}
+          <div className="flex sm:hidden items-center justify-center gap-2 mt-4">
+            {cms.testimonials.map((t, idx) => (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => jumpToTestimonial(idx)}
+                aria-label={`Xem đánh giá ${idx + 1}`}
+                className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                  idx === activeTestimonialIdx
+                    ? "w-7 bg-[#C59B6D]"
+                    : "w-2 bg-[#D8A7A7]/60"
+                }`}
+              />
             ))}
           </div>
         </div>
