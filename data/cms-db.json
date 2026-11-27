@@ -19,8 +19,8 @@
     "eyebrow": "VUI HIỀN • TỔ CHỨC SỰ KIỆN & RẠP CƯỚI CAO CẤP",
     "headline": "Kiến Tạo Không Gian Hạnh Phúc Mang Dấu Ấn Tạp Chí",
     "subheadline": "Từ rạp voan mềm mại dưới nắng chiều đến sân khấu pháo sáng lung linh tiệc đêm — trọn vẹn tinh tế, đúng giờ và minh bạch ngân sách.",
-    "mediaType": "placeholder",
-    "mediaUrl": null,
+    "mediaType": "image",
+    "mediaUrl": "/api/media/1795790603545-0b5ce9b9-2c42-4669-843f-86060644f932.webp",
     "posterUrl": null
   },
   "serviceGroups": [
@@ -37,7 +37,7 @@
         "Bàn ghế tiệc & Trang trí gia tiên",
         "Lễ đám hỏi trọn gói"
       ],
-      "previewImageUrl": null,
+      "previewImageUrl": "/api/media/1795790661208-893538906-2217418355786446-4897382098456146669-n.webp",
       "placeholderVariant": "day-tent"
     },
     {
@@ -53,7 +53,7 @@
         "Pháo sáng điện & Khói lạnh",
         "Màn LED & Sân khấu hoa"
       ],
-      "previewImageUrl": null,
+      "previewImageUrl": "/api/media/1795790672307-488909421-1603025877034172-6607811984765871767-n.webp",
       "placeholderVariant": "sound-light"
     },
     {
@@ -69,7 +69,7 @@
         "Backdrop khai trương & Tân gia",
         "Phụ kiện & Bàn Gallery"
       ],
-      "previewImageUrl": null,
+      "previewImageUrl": "/api/media/1795790686338-5bde13f7-80b6-45d8-9fb4-36e3f1b20662.webp",
       "placeholderVariant": "birthday"
     }
   ],
@@ -348,7 +348,7 @@
       "subtitle": "Rạp không gian trần voan lụa hai lớp kết hợp đèn chùm pha lê và hoa hồng kem cổ điển.",
       "space": "day",
       "tone": "kem-trang",
-      "imageUrl": null,
+      "imageUrl": "/api/media/1795790700497-b18a09da-e4f0-4617-b301-74ce2e1bfaf8.webp",
       "placeholderVariant": "day-tent",
       "specs": "Khẩu độ 10m × 24m • 35 Mâm tiệc • Tông Kem Ấm & Champagne"
     },
@@ -360,7 +360,7 @@
       "subtitle": "Cổng vòm bất đối xứng mềm mại sắc Hồng Phấn Dịu đón nắng mai, bảng tên ánh kim tinh xảo.",
       "space": "day",
       "tone": "hong-phan",
-      "imageUrl": null,
+      "imageUrl": "/api/media/1795790707241-899809891-2222122178649397-1704634124749941271-n.webp",
       "placeholderVariant": "floral-gate",
       "specs": "Kích thước 3.6m × 3.2m • Hoa lụa nhập khẩu • Phối lụa tơ mềm"
     },
@@ -372,7 +372,7 @@
       "subtitle": "Sân khấu tiệc tối bừng sáng với hàng nghìn bóng đèn vàng ấm 3200K và 8 cột pháo điện lạnh.",
       "space": "night",
       "tone": "vang-dong",
-      "imageUrl": null,
+      "imageUrl": "/api/media/1795790721376-487147611-1592511478085612-9181738406150807053-n.webp",
       "placeholderVariant": "night-stage",
       "specs": "Sân khấu 4m × 8m • Loa Line-Array • Pháo điện không khói"
     },
@@ -384,7 +384,7 @@
       "subtitle": "Giao hòa giữa nét trang nghiêm cổ truyền và ngôn ngữ thẩm mỹ hiện đại, tối giản thanh tao.",
       "space": "day",
       "tone": "do-do",
-      "imageUrl": null,
+      "imageUrl": "/api/media/1795790730951-667809523-1873726946630729-9009137779441168553-n.webp",
       "placeholderVariant": "ancestral",
       "specs": "Phông gia tiên 4m • Bàn 2 họ 12 ghế • Bộ ấm tách viền vàng"
     },
@@ -396,7 +396,7 @@
       "subtitle": "Lối sắp đặt bàn tiệc tinh gọn, ghế Tiffany Champagne thắt nơ voan dài đầy lãng mạn.",
       "space": "night",
       "tone": "kem-trang",
-      "imageUrl": null,
+      "imageUrl": "/api/media/1795790740306-f20b2ffe-93e1-4b18-ac80-927a68f62889.webp",
       "placeholderVariant": "banquet",
       "specs": "Ghế Tiffany Champagne • Khăn Linen Kem • Lối đi thảm gương"
     }
@@ -564,8 +564,8 @@
       "space": "day",
       "beforeLabel": "Trước — Mặt bằng sân trống",
       "afterLabel": "Sau — Rạp voan Vui Hiền hoàn thiện",
-      "beforeImageUrl": null,
-      "afterImageUrl": null,
+      "beforeImageUrl": "/api/media/1795790823781-e032c165-6a50-4967-b3a5-fe6f8076c548.webp",
+      "afterImageUrl": "/api/media/1795790828614-488909421-1603025877034172-6607811984765871767-n.webp",
       "description": "Đội ngũ kỹ thuật xử lý chênh cốt nền bằng chân tăng chỉnh chuyên dụng, ôm gọn tán cây mà vẫn đảm bảo trần voan cao thoáng 4.8m và lối đi trải thảm thẳng tắp."
     },
     {

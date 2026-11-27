@@ -49,7 +49,8 @@ interface UploadTarget {
     | "after"
     | "service"
     | "gallery"
-    | "gallery-new"
+    | "gallery-new-day"
+    | "gallery-new-night"
     | "team"
     | "testimonial";
   id?: string;
@@ -92,6 +93,7 @@ export function MediaSlotsManager({
   showToast: (msg: string) => void;
 }) {
   const [section, setSection] = useState<SectionKey>("all");
+  const [albumSpaceTab, setAlbumSpaceTab] = useState<"all" | SpaceMode>("all");
   const [applyWatermark, setApplyWatermark] = useState(true);
   const [busyKey, setBusyKey] = useState<string | null>(null);
   const [editModal, setEditModal] = useState<EditModalState | null>(null);
@@ -213,26 +215,29 @@ export function MediaSlotsManager({
           },
           `Đã cập nhật ảnh mẫu Thư viện${savingsNote}!`
         );
-      } else if (target.kind === "gallery-new") {
+      } else if (target.kind === "gallery-new-day" || target.kind === "gallery-new-night") {
+        const isNight = target.kind === "gallery-new-night";
         const nextNum = String(cms.gallery.length + 1).padStart(2, "0");
         const newItem: GalleryItem = {
           id: `gal-${Date.now()}`,
-          code: `VH-NEW${nextNum}`,
-          title: `Công trình thực tế Vui Hiền #${nextNum}`,
-          category: "rap-voan",
-          tone: "kem-trang",
-          space: "day",
+          code: isNight ? `VH-DEM${nextNum}` : `VH-NGAY${nextNum}`,
+          title: isNight
+            ? `Tiệc Buổi Tối Thực Tế #${nextNum}`
+            : `Tiệc Ban Ngày Thực Tế #${nextNum}`,
+          category: isNight ? "san-khau-phao-sang" : "rap-voan",
+          tone: isNight ? "vang-dong" : "kem-trang",
+          space: isNight ? "night" : "day",
           aspect: "portrait",
           mediaType,
           imageUrl: url,
-          placeholderVariant: "day-tent",
+          placeholderVariant: isNight ? "night-stage" : "day-tent",
           location: "Tư gia khách hàng",
           description: "Ảnh thi công thực tế Vui Hiền — nhấn Chỉnh sửa để cập nhật mô tả.",
           featuredHome: true,
         };
         await saveCmsPatch(
           { gallery: [newItem, ...cms.gallery] },
-          `Đã thêm mẫu mới ${newItem.code} vào Thư viện${savingsNote}!`
+          `Đã thêm mẫu ${isNight ? "Tiệc buổi tối" : "Tiệc ban ngày"} (${newItem.code}) vào Album Thực Tế${savingsNote}!`
         );
       } else if (target.kind === "team" && target.id) {
         await saveCmsPatch(
@@ -317,8 +322,12 @@ export function MediaSlotsManager({
         );
       } else if (target.kind === "gallery" && target.id) {
         await saveCmsPatch(
-          { gallery: cms.gallery.filter((g) => g.id !== target.id) },
-          "Đã xóa mẫu khỏi Album Thư viện."
+          {
+            gallery: cms.gallery.map((g) =>
+              g.id === target.id ? { ...g, imageUrl: null } : g
+            ),
+          },
+          "Đã xóa ảnh về khung mẫu mặc định."
         );
       } else if (target.kind === "team" && target.id) {
         await saveCmsPatch(
@@ -346,7 +355,7 @@ export function MediaSlotsManager({
 
   // Delete entire item from a repeatable block
   const handleDeleteItem = async (
-    kind: "group" | "service" | "lookbook" | "before-after" | "team" | "testimonial",
+    kind: "group" | "service" | "lookbook" | "before-after" | "gallery" | "team" | "testimonial",
     id: string
   ) => {
     setBusyKey(`del-${kind}-${id}`);
@@ -355,6 +364,11 @@ export function MediaSlotsManager({
         await saveCmsPatch(
           { serviceGroups: cms.serviceGroups.filter((g) => g.id !== id) },
           "Đã xóa nhóm dịch vụ khỏi Trang chủ và Menu."
+        );
+      } else if (kind === "gallery") {
+        await saveCmsPatch(
+          { gallery: cms.gallery.filter((g) => g.id !== id) },
+          "Đã xóa mẫu khỏi Album Thực Tế & Thư viện."
         );
       } else if (kind === "service") {
         await saveCmsPatch(
@@ -719,7 +733,7 @@ export function MediaSlotsManager({
     { id: "lookbook", label: `Lookbook (${cms.lookbook.length})` },
     { id: "before-after", label: `Trước / Sau (${cms.beforeAfter.length})` },
     { id: "services", label: `Dịch vụ (${cms.services.length})` },
-    { id: "gallery", label: `Thư viện (${cms.gallery.length})` },
+    { id: "gallery", label: `Album Sáng – Tối (${cms.gallery.length})` },
     { id: "team-testimonials", label: "Đội ngũ & Cảm nhận" },
   ];
 
@@ -1408,89 +1422,153 @@ export function MediaSlotsManager({
         </section>
       )}
 
-      {/* 6. GALLERY ALBUM */}
+      {/* 6. ALBUM THỰC TẾ • ĐẢO TÔNG SÁNG – TỐI (HOMEPAGE & GALLERY) */}
       {showSection("gallery") && (
-        <section className="rounded-3xl border border-[#C59B6D]/35 bg-white p-6 space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-3">
+        <section className="rounded-3xl border border-[#C59B6D]/45 bg-white p-6 space-y-5">
+          <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
               <span className="text-[10px] uppercase tracking-[0.22em] text-[#C59B6D] font-semibold">
-                Vị trí 06 • Album Ngày/Đêm & Trang Thư Viện
+                Vị trí 06 • Trang Chủ & Trang Thư Viện Thực Tế
               </span>
               <h3 className="font-display text-2xl text-[#3A322F]">
-                Album Thư Viện Thực Tế ({cms.gallery.length} Mẫu)
+                ALBUM THỰC TẾ • ĐẢO TÔNG SÁNG – TỐI ({cms.gallery.length} Mẫu)
               </h3>
+              <p className="text-xs text-[#6E635E] mt-0.5">
+                Quản lý trực tiếp ảnh hiển thị ở 2 tab <strong>Tiệc ban ngày (Sáng)</strong> và{" "}
+                <strong>Tiệc buổi tối (Tối)</strong> trên Trang chủ và Thư viện.
+              </p>
             </div>
 
-            <button
-              type="button"
-              disabled={busyKey === "gallery-new-main"}
-              onClick={() => triggerUpload({ kind: "gallery-new" }, true)}
-              className="btn-shimmer inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] cursor-pointer"
-            >
-              <Plus className="h-4 w-4" />
-              Tải thêm mẫu mới vào Thư viện
-            </button>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                disabled={busyKey === "gallery-new-day-main"}
+                onClick={() => triggerUpload({ kind: "gallery-new-day" }, true)}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#C59B6D] bg-[#FAF7F2] px-4 py-2 text-xs font-semibold text-[#3A322F] hover:bg-[#C59B6D] hover:text-white transition-colors cursor-pointer"
+              >
+                <Plus className="h-3.5 w-3.5" />
+                Thêm ảnh Tiệc ban ngày
+              </button>
+              <button
+                type="button"
+                disabled={busyKey === "gallery-new-night-main"}
+                onClick={() => triggerUpload({ kind: "gallery-new-night" }, true)}
+                className="btn-shimmer inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold cursor-pointer"
+              >
+                <Plus className="h-3.5 w-3.5" />
+                Thêm ảnh Tiệc buổi tối
+              </button>
+            </div>
+          </div>
+
+          {/* Day / Night Sub-filter Tabs */}
+          <div className="flex flex-wrap items-center gap-2 pb-3 border-b border-[#C59B6D]/20">
+            {[
+              { id: "all" as const, label: `Tất cả (${cms.gallery.length})` },
+              {
+                id: "day" as const,
+                label: `Tiệc ban ngày — Nền Sáng (${cms.gallery.filter((g) => g.space === "day").length})`,
+              },
+              {
+                id: "night" as const,
+                label: `Tiệc buổi tối — Nền Tối (${cms.gallery.filter((g) => g.space === "night").length})`,
+              },
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setAlbumSpaceTab(tab.id)}
+                className={`rounded-full border px-4 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+                  albumSpaceTab === tab.id
+                    ? tab.id === "night"
+                      ? "border-[#C59B6D] bg-[#3A322F] text-[#FAF7F2]"
+                      : "border-[#C59B6D] bg-[#C59B6D] text-[#FAF7F2]"
+                    : "border-[#C59B6D]/35 bg-[#FAF7F2] text-[#3A322F] hover:border-[#C59B6D]"
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {cms.gallery.map((g) => (
-              <div
-                key={g.id}
-                className="flex flex-col justify-between rounded-2xl border border-[#C59B6D]/30 bg-[#FAF7F2] p-4 space-y-3"
-              >
-                <div className="space-y-3">
-                  <div className="aspect-[16/10] overflow-hidden rounded-xl bg-[#3A322F] flex items-center justify-center text-xs text-[#DFC29D]">
-                    {g.imageUrl ? (
-                      g.mediaType === "video" ? (
-                        <video src={g.imageUrl} muted className="h-full w-full object-cover" />
+            {cms.gallery
+              .filter((g) => albumSpaceTab === "all" || g.space === albumSpaceTab)
+              .map((g) => (
+                <div
+                  key={g.id}
+                  className={`flex flex-col justify-between rounded-2xl border p-4 space-y-3 ${
+                    g.space === "night"
+                      ? "border-[#C59B6D]/45 bg-[#3A322F]/5"
+                      : "border-[#C59B6D]/30 bg-[#FAF7F2]"
+                  }`}
+                >
+                  <div className="space-y-3">
+                    <div className="aspect-[16/10] overflow-hidden rounded-xl bg-[#3A322F] flex items-center justify-center text-xs text-[#DFC29D]">
+                      {g.imageUrl ? (
+                        g.mediaType === "video" ? (
+                          <video src={g.imageUrl} muted className="h-full w-full object-cover" />
+                        ) : (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img
+                            src={g.imageUrl}
+                            alt={g.title}
+                            className="h-full w-full object-cover"
+                          />
+                        )
                       ) : (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
-                          src={g.imageUrl}
-                          alt={g.title}
-                          className="h-full w-full object-cover"
-                        />
-                      )
-                    ) : (
-                      <span>{g.code} • Khung mẫu</span>
-                    )}
-                  </div>
-                  <div>
-                    <div className="text-[10px] uppercase tracking-[0.16em] text-[#C59B6D]">
-                      {g.code} • {GALLERY_CATEGORY_LABELS[g.category]} • {SPACE_MODE_LABELS[g.space]}
+                        <span>{g.code} • Khung mẫu</span>
+                      )}
                     </div>
-                    <h4 className="font-display text-base font-semibold text-[#3A322F] mt-0.5">
-                      {g.title}
-                    </h4>
-                    <p className="text-xs text-[#6E635E] line-clamp-2 mt-0.5">{g.description}</p>
+                    <div>
+                      <div className="flex flex-wrap items-center gap-1.5 text-[10px] uppercase tracking-[0.14em]">
+                        <span
+                          className={`rounded-full px-2 py-0.5 font-semibold ${
+                            g.space === "night"
+                              ? "bg-[#3A322F] text-[#DFC29D]"
+                              : "bg-[#C59B6D]/20 text-[#8F683E]"
+                          }`}
+                        >
+                          {SPACE_MODE_LABELS[g.space]}
+                        </span>
+                        <span className="text-[#C59B6D]">
+                          {g.code} • {GALLERY_CATEGORY_LABELS[g.category]}
+                        </span>
+                      </div>
+                      <h4 className="font-display text-base font-semibold text-[#3A322F] mt-1">
+                        {g.title}
+                      </h4>
+                      <p className="text-xs text-[#6E635E] line-clamp-2 mt-0.5">{g.description}</p>
+                    </div>
                   </div>
-                </div>
 
-                <ActionBar
-                  slotKey={`gallery-${g.id}`}
-                  hasImage={Boolean(g.imageUrl)}
-                  onUpload={() => triggerUpload({ kind: "gallery", id: g.id }, true)}
-                  onEdit={() =>
-                    setEditModal({
-                      mode: "edit",
-                      kind: "gallery",
-                      id: g.id,
-                      fields: {
-                        code: g.code,
-                        title: g.title,
-                        category: g.category,
-                        tone: g.tone,
-                        space: g.space,
-                        location: g.location,
-                        description: g.description,
-                      },
-                    })
-                  }
-                  onDeleteItem={() => handleClearImage({ kind: "gallery", id: g.id })}
-                  deleteItemLabel="Xóa mẫu"
-                />
-              </div>
-            ))}
+                  <ActionBar
+                    slotKey={`gallery-${g.id}`}
+                    hasImage={Boolean(g.imageUrl)}
+                    onUpload={() => triggerUpload({ kind: "gallery", id: g.id }, true)}
+                    onEdit={() =>
+                      setEditModal({
+                        mode: "edit",
+                        kind: "gallery",
+                        id: g.id,
+                        fields: {
+                          code: g.code,
+                          title: g.title,
+                          category: g.category,
+                          tone: g.tone,
+                          space: g.space,
+                          location: g.location,
+                          description: g.description,
+                        },
+                      })
+                    }
+                    onDeleteImage={() => handleClearImage({ kind: "gallery", id: g.id })}
+                    onDeleteItem={() => handleDeleteItem("gallery", g.id)}
+                    deleteImageLabel="Xóa ảnh"
+                    deleteItemLabel="Xóa mẫu"
+                  />
+                </div>
+              ))}
           </div>
         </section>
       )}
