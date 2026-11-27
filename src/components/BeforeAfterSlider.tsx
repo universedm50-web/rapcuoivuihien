@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { MoveHorizontal } from "lucide-react";
 import { EditorialMedia } from "./EditorialMedia";
 import type { BeforeAfterPair } from "@/lib/types";
@@ -13,29 +13,48 @@ export function BeforeAfterSlider({
   darkTheme?: boolean;
 }) {
   const [position, setPosition] = useState(52);
-  const [isDragging, setIsDragging] = useState(false);
+  const draggingRef = useRef(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
   const updateFromClientX = useCallback((clientX: number) => {
     if (!containerRef.current) return;
     const rect = containerRef.current.getBoundingClientRect();
+    if (rect.width <= 0) return;
     const pct = ((clientX - rect.left) / rect.width) * 100;
-    setPosition(Math.max(4, Math.min(96, pct)));
+    setPosition(Math.max(2, Math.min(98, pct)));
   }, []);
 
+  useEffect(() => {
+    const handleWindowMove = (e: PointerEvent) => {
+      if (!draggingRef.current) return;
+      e.preventDefault();
+      updateFromClientX(e.clientX);
+    };
+
+    const handleWindowUp = () => {
+      draggingRef.current = false;
+    };
+
+    window.addEventListener("pointermove", handleWindowMove, { passive: false });
+    window.addEventListener("pointerup", handleWindowUp);
+    window.addEventListener("pointercancel", handleWindowUp);
+
+    return () => {
+      window.removeEventListener("pointermove", handleWindowMove);
+      window.removeEventListener("pointerup", handleWindowUp);
+      window.removeEventListener("pointercancel", handleWindowUp);
+    };
+  }, [updateFromClientX]);
+
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    setIsDragging(true);
-    e.currentTarget.setPointerCapture(e.pointerId);
+    e.preventDefault();
+    draggingRef.current = true;
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      // Ignore if pointer capture isn't supported
+    }
     updateFromClientX(e.clientX);
-  };
-
-  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!isDragging) return;
-    updateFromClientX(e.clientX);
-  };
-
-  const handlePointerUp = () => {
-    setIsDragging(false);
   };
 
   return (
@@ -44,23 +63,21 @@ export function BeforeAfterSlider({
         ref={containerRef}
         data-cursor="drag"
         onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={handlePointerUp}
-        onPointerCancel={handlePointerUp}
+        onDragStart={(e) => e.preventDefault()}
         role="slider"
         tabIndex={0}
         aria-label={`So sánh Trước và Sau: ${pair.title}`}
-        aria-valuemin={4}
-        aria-valuemax={96}
+        aria-valuemin={2}
+        aria-valuemax={98}
         aria-valuenow={Math.round(position)}
         onKeyDown={(e) => {
-          if (e.key === "ArrowLeft") setPosition((p) => Math.max(4, p - 5));
-          if (e.key === "ArrowRight") setPosition((p) => Math.min(96, p + 5));
+          if (e.key === "ArrowLeft") setPosition((p) => Math.max(2, p - 5));
+          if (e.key === "ArrowRight") setPosition((p) => Math.min(98, p + 5));
         }}
         className="relative aspect-[16/10] sm:aspect-[16/9] w-full overflow-hidden rounded-2xl border border-[#C59B6D]/45 select-none touch-none cursor-ew-resize shadow-lg"
       >
-        {/* AFTER Layer (Full width base) */}
-        <div className="absolute inset-0">
+        {/* AFTER Layer (Full width base — pointer-events-none prevents native browser image drag hijacking) */}
+        <div className="pointer-events-none select-none absolute inset-0">
           <EditorialMedia
             imageUrl={pair.afterImageUrl}
             alt={pair.afterLabel}
@@ -75,7 +92,7 @@ export function BeforeAfterSlider({
 
         {/* BEFORE Layer (Clipped from right using clip-path for crisp 0-distortion comparison) */}
         <div
-          className="absolute inset-0"
+          className="pointer-events-none select-none absolute inset-0"
           style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
         >
           <EditorialMedia

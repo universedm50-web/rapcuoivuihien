@@ -304,7 +304,8 @@ export function EditorialMedia({
             alt={alt}
             loading="lazy"
             decoding="async"
-            className={`h-full w-full object-cover ${imgClassName}`}
+            draggable={false}
+            className={`h-full w-full object-cover select-none ${imgClassName}`}
           />
         )}
 
