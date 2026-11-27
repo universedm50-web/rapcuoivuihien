@@ -25,6 +25,7 @@ export function readCmsData(): CmsDatabase {
       ...parsed,
       brand: { ...DEFAULT_CMS_DATA.brand, ...(parsed.brand ?? {}) },
       hero: { ...DEFAULT_CMS_DATA.hero, ...(parsed.hero ?? {}) },
+      music: { ...DEFAULT_CMS_DATA.music, ...(parsed.music ?? {}) },
       serviceGroups: parsed.serviceGroups ?? DEFAULT_CMS_DATA.serviceGroups,
       services: parsed.services ?? DEFAULT_CMS_DATA.services,
       lookbook: parsed.lookbook ?? DEFAULT_CMS_DATA.lookbook,

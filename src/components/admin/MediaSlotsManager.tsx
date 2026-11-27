@@ -6,6 +6,7 @@ import {
   Edit3,
   Image as ImageIcon,
   Loader2,
+  Music,
   Plus,
   ShieldCheck,
   Trash2,
@@ -33,6 +34,7 @@ import {
 type SectionKey =
   | "all"
   | "hero"
+  | "music"
   | "groups"
   | "lookbook"
   | "before-after"
@@ -43,6 +45,7 @@ type SectionKey =
 interface UploadTarget {
   kind:
     | "hero"
+    | "music"
     | "group"
     | "lookbook"
     | "before"
@@ -60,6 +63,7 @@ interface EditModalState {
   mode: "edit" | "create";
   kind:
     | "hero"
+    | "music"
     | "group"
     | "lookbook"
     | "before-after"
@@ -116,12 +120,15 @@ export function MediaSlotsManager({
     }
   };
 
-  const triggerUpload = (target: UploadTarget, acceptVideo = false) => {
+  const triggerUpload = (target: UploadTarget, acceptMode: "image" | "video" | "audio" = "image") => {
     pendingTargetRef.current = target;
     if (fileInputRef.current) {
-      fileInputRef.current.accept = acceptVideo
-        ? "image/*,video/mp4,video/webm"
-        : "image/*";
+      fileInputRef.current.accept =
+        acceptMode === "audio"
+          ? "audio/mpeg,audio/mp3,audio/mp4,audio/wav,audio/ogg,.mp3,.m4a,.wav,.ogg"
+          : acceptMode === "video"
+          ? "image/*,video/mp4,video/webm"
+          : "image/*";
       fileInputRef.current.value = "";
       fileInputRef.current.click();
     }
@@ -158,6 +165,11 @@ export function MediaSlotsManager({
         await saveCmsPatch(
           { hero: { ...cms.hero, mediaType, mediaUrl: url } },
           `Đã cập nhật Banner Hero Trang chủ${savingsNote}!`
+        );
+      } else if (target.kind === "music") {
+        await saveCmsPatch(
+          { music: { ...cms.music, enabled: true, audioUrl: url } },
+          "Đã tải file nhạc nền Đám cưới (.MP3) và bật phát trên toàn website!"
         );
       } else if (target.kind === "group" && target.id) {
         await saveCmsPatch(
@@ -274,6 +286,11 @@ export function MediaSlotsManager({
         await saveCmsPatch(
           { hero: { ...cms.hero, mediaType: "placeholder", mediaUrl: null } },
           "Đã xóa ảnh Banner Hero về nền mặc định."
+        );
+      } else if (target.kind === "music") {
+        await saveCmsPatch(
+          { music: { ...cms.music, audioUrl: null } },
+          "Đã gỡ file MP3 — website sẽ phát nhạc Piano cưới mặc định."
         );
       } else if (target.kind === "group" && target.id) {
         await saveCmsPatch(
@@ -592,6 +609,17 @@ export function MediaSlotsManager({
           },
           "Đã lưu nội dung Banner Hero Trang chủ!"
         );
+      } else if (editModal.kind === "music") {
+        await saveCmsPatch(
+          {
+            music: {
+              ...cms.music,
+              title: f.title ?? cms.music.title,
+              artist: f.artist ?? cms.music.artist,
+            },
+          },
+          "Đã cập nhật tên bài hát & ca sĩ nhạc nền!"
+        );
       } else if (editModal.kind === "group" && editModal.id) {
         await saveCmsPatch(
           {
@@ -729,6 +757,7 @@ export function MediaSlotsManager({
   const SectionTabs: { id: SectionKey; label: string }[] = [
     { id: "all", label: "Tất cả vị trí" },
     { id: "hero", label: "Banner Hero" },
+    { id: "music", label: "Nhạc nền Đám cưới" },
     { id: "groups", label: `Nhóm Dịch vụ (${cms.serviceGroups.length})` },
     { id: "lookbook", label: `Lookbook (${cms.lookbook.length})` },
     { id: "before-after", label: `Trước / Sau (${cms.beforeAfter.length})` },
@@ -923,7 +952,7 @@ export function MediaSlotsManager({
               <ActionBar
                 slotKey="hero-main"
                 hasImage={Boolean(cms.hero.mediaUrl)}
-                onUpload={() => triggerUpload({ kind: "hero" }, true)}
+                onUpload={() => triggerUpload({ kind: "hero" }, "video")}
                 onEdit={() =>
                   setEditModal({
                     mode: "edit",
@@ -939,6 +968,80 @@ export function MediaSlotsManager({
                 deleteImageLabel="Xóa ảnh banner"
               />
             </div>
+          </div>
+        </section>
+      )}
+
+      {/* 1B. WEDDING BACKGROUND MUSIC (MP3 / PIANO FALLBACK) */}
+      {showSection("music") && (
+        <section className="rounded-3xl border border-[#C59B6D]/45 bg-white p-6 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span className="text-[10px] uppercase tracking-[0.22em] text-[#C59B6D] font-semibold">
+                Nhạc Nền Website • Đĩa Xoay Luxury Góc Dưới Trái
+              </span>
+              <h3 className="font-display text-2xl text-[#3A322F] flex items-center gap-2">
+                <Music className="h-5 w-5 text-[#C59B6D]" />
+                Nhạc Nền Đám Cưới (MP3 / Piano Hòa Tấu)
+              </h3>
+            </div>
+
+            <label className="inline-flex items-center gap-2 rounded-full border border-[#C59B6D]/45 bg-[#FAF7F2] px-4 py-2 text-xs font-semibold text-[#3A322F] cursor-pointer">
+              <input
+                type="checkbox"
+                checked={cms.music?.enabled ?? true}
+                onChange={(e) =>
+                  saveCmsPatch(
+                    { music: { ...cms.music, enabled: e.target.checked } },
+                    e.target.checked ? "Đã bật trình phát nhạc nền!" : "Đã tắt trình phát nhạc nền."
+                  )
+                }
+                className="h-4 w-4 accent-[#C59B6D]"
+              />
+              <span>Hiển thị nút nhạc nền trên web</span>
+            </label>
+          </div>
+
+          <div className="rounded-2xl border border-[#C59B6D]/30 bg-[#FAF7F2] p-5 space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div className="text-xs uppercase tracking-[0.16em] text-[#C59B6D]">
+                  {cms.music?.audioUrl ? "Đang dùng file nhạc MP3 riêng" : "Đang phát Piano hòa tấu tích hợp sẵn"}
+                </div>
+                <div className="font-display text-xl text-[#3A322F] mt-0.5">
+                  {cms.music?.title || "Can't Help Falling in Love"}
+                </div>
+                <div className="text-xs text-[#6E635E]">
+                  {cms.music?.artist || "Kina Grannis / Haley Reinhart"}
+                </div>
+              </div>
+
+              {cms.music?.audioUrl && (
+                <audio controls src={cms.music.audioUrl} className="h-10 max-w-full sm:w-72" />
+              )}
+            </div>
+
+            <p className="text-xs text-[#6E635E]">
+              Website đã tích hợp sẵn bản nhạc <strong>Piano đám cưới êm dịu</strong> để phát ngay. Khi bạn có file <code>.mp3</code> bài <strong>Can&apos;t Help Falling in Love – Kina Grannis / Haley Reinhart</strong> trên máy, bấm nút <strong>Tải file MP3</strong> bên dưới để gắn làm nhạc nền chính thức.
+            </p>
+
+            <ActionBar
+              slotKey="music-main"
+              hasImage={Boolean(cms.music?.audioUrl)}
+              onUpload={() => triggerUpload({ kind: "music" }, "audio")}
+              onEdit={() =>
+                setEditModal({
+                  mode: "edit",
+                  kind: "music",
+                  fields: {
+                    title: cms.music?.title ?? "Can't Help Falling in Love",
+                    artist: cms.music?.artist ?? "Kina Grannis / Haley Reinhart",
+                  },
+                })
+              }
+              onDeleteImage={() => handleClearImage({ kind: "music" })}
+              deleteImageLabel="Gỡ file MP3"
+            />
           </div>
         </section>
       )}
@@ -1443,7 +1546,7 @@ export function MediaSlotsManager({
               <button
                 type="button"
                 disabled={busyKey === "gallery-new-day-main"}
-                onClick={() => triggerUpload({ kind: "gallery-new-day" }, true)}
+                onClick={() => triggerUpload({ kind: "gallery-new-day" }, "video")}
                 className="inline-flex items-center gap-1.5 rounded-full border border-[#C59B6D] bg-[#FAF7F2] px-4 py-2 text-xs font-semibold text-[#3A322F] hover:bg-[#C59B6D] hover:text-white transition-colors cursor-pointer"
               >
                 <Plus className="h-3.5 w-3.5" />
@@ -1452,7 +1555,7 @@ export function MediaSlotsManager({
               <button
                 type="button"
                 disabled={busyKey === "gallery-new-night-main"}
-                onClick={() => triggerUpload({ kind: "gallery-new-night" }, true)}
+                onClick={() => triggerUpload({ kind: "gallery-new-night" }, "video")}
                 className="btn-shimmer inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold cursor-pointer"
               >
                 <Plus className="h-3.5 w-3.5" />
@@ -1545,7 +1648,7 @@ export function MediaSlotsManager({
                   <ActionBar
                     slotKey={`gallery-${g.id}`}
                     hasImage={Boolean(g.imageUrl)}
-                    onUpload={() => triggerUpload({ kind: "gallery", id: g.id }, true)}
+                    onUpload={() => triggerUpload({ kind: "gallery", id: g.id }, "video")}
                     onEdit={() =>
                       setEditModal({
                         mode: "edit",
@@ -1905,7 +2008,8 @@ export function MediaSlotsManager({
                   subheadline: "Câu dẫn phụ",
                   name: "Tên dịch vụ / nhóm *",
                   shortName: "Tên viết gọn (hiện trên Menu / Tab)",
-                  title: "Tiêu đề mẫu *",
+                  title: "Tiêu đề / Tên bài hát *",
+                  artist: "Ca sĩ / Phiên bản",
                   code: "Mã mẫu",
                   collection: "Tên bộ sưu tập",
                   tagline: "Câu giới thiệu ngắn",

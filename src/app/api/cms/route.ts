@@ -23,6 +23,7 @@ export async function PUT(request: NextRequest) {
       ...body,
       brand: body.brand ? { ...current.brand, ...body.brand } : current.brand,
       hero: body.hero ? { ...current.hero, ...body.hero } : current.hero,
+      music: body.music ? { ...current.music, ...body.music } : current.music,
     };
     writeCmsData(updated);
     return NextResponse.json({ ok: true, data: updated }, { status: 200 });

@@ -8,6 +8,7 @@ import { CustomLuxuryCursor } from "@/components/motion/LuxuryEnhancements";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { StickyActionBar } from "@/components/StickyActionBar";
+import { WeddingMusicPlayer } from "@/components/WeddingMusicPlayer";
 
 export const metadata: Metadata = {
   title: "Rạp Cưới Vui Hiền — Tổ Chức Sự Kiện & Trang Trí Tiệc Cưới Cao Cấp",
@@ -47,6 +48,7 @@ export default function RootLayout({
             <main className="min-h-screen">{children}</main>
             <Footer />
             <StickyActionBar />
+            <WeddingMusicPlayer />
           </SmoothScrollProvider>
         </CmsProvider>
       </body>

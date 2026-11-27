@@ -35,6 +35,31 @@ export async function POST(request: NextRequest) {
     const baseSlug = slugifyName(path.parse(file.name).name);
     const timestamp = Date.now();
 
+    // Handle Wedding Background Audio (MP3, M4A, WAV, OGG)
+    if (file.type.startsWith("audio/") || /\.(mp3|m4a|wav|ogg)$/i.test(file.name)) {
+      if (originalSize > 15 * 1024 * 1024) {
+        return NextResponse.json(
+          { error: "Tệp nhạc vượt quá 15MB. Vui lòng chọn file MP3 nhẹ hơn." },
+          { status: 400 }
+        );
+      }
+      const rawExt = path.extname(file.name).toLowerCase();
+      const ext = [".mp3", ".m4a", ".wav", ".ogg"].includes(rawExt) ? rawExt : ".mp3";
+      const fileName = `${timestamp}-${baseSlug}${ext}`;
+      const outputPath = path.join(UPLOAD_DIR, fileName);
+      fs.writeFileSync(outputPath, inputBuffer);
+
+      return NextResponse.json({
+        ok: true,
+        mediaType: "audio",
+        url: `/api/media/${fileName}`,
+        originalSize,
+        optimizedSize: originalSize,
+        savingsPercent: 0,
+        watermarked: false,
+      });
+    }
+
     // Handle Hero / Gallery MP4 or WebM video (< 10MB recommended, warn > 5MB in UI)
     if (file.type.startsWith("video/")) {
       if (originalSize > 15 * 1024 * 1024) {

@@ -27,6 +27,12 @@ export const DEFAULT_CMS_DATA: CmsDatabase = {
     mediaUrl: null,
     posterUrl: null,
   },
+  music: {
+    enabled: true,
+    title: "Can't Help Falling in Love",
+    artist: "Kina Grannis / Haley Reinhart (Wedding Piano)",
+    audioUrl: null,
+  },
   serviceGroups: [
     {
       id: "cuoi-hoi",

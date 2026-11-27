@@ -195,9 +195,17 @@ export interface QuoteLead {
   createdAt: string;
 }
 
+export interface WeddingMusicSettings {
+  enabled: boolean;
+  title: string;
+  artist: string;
+  audioUrl: string | null;
+}
+
 export interface CmsDatabase {
   brand: BrandSettings;
   hero: HeroMedia;
+  music: WeddingMusicSettings;
   serviceGroups: ServiceGroup[];
   services: ServiceItem[];
   lookbook: LookbookSlide[];
