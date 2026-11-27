@@ -1,0 +1,975 @@
+{
+  "brand": {
+    "brandName": "Vui Hiền",
+    "tagline": "Tổ Chức Sự Kiện & Rạp Cưới Cao Cấp",
+    "hotline": "0912 345 678",
+    "hotlineRaw": "0912345678",
+    "zaloPhone": "0912345678",
+    "zaloUrl": "https://zalo.me/0912345678",
+    "email": "lienhe@rapcuoivuihien.vn",
+    "address": "Số 86 Đại Lộ Hòa Bình, Trung Tâm Thành Phố (Cập nhật tại Admin CMS)",
+    "warehouseAddress": "Kho vật tư & Xưởng hoa Vui Hiền — KĐT Nam Thành Phố (Mở cửa xem mẫu trực tiếp)",
+    "workingHours": "07:30 – 21:30 tất cả các ngày trong tuần (kể cả Lễ, Tết)",
+    "facebookUrl": "https://facebook.com",
+    "tiktokUrl": "https://tiktok.com",
+    "mapsEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3724.096814183571!2d105.850176!3d21.028511!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135ab9bd9861ca1%3A0xe7887f7b72ca17a9!2zSOG7kyBIb8OgbiBLaeG6v20!5e0!3m2!1svi!2s!4v1700000000000!5m2!1svi!2s",
+    "mapsDirectionsUrl": "https://maps.google.com/?q=21.028511,105.850176"
+  },
+  "hero": {
+    "eyebrow": "VUI HIỀN • TỔ CHỨC SỰ KIỆN & RẠP CƯỚI CAO CẤP",
+    "headline": "Kiến Tạo Không Gian Hạnh Phúc Mang Dấu Ấn Tạp Chí",
+    "subheadline": "Từ rạp voan mềm mại dưới nắng chiều đến sân khấu pháo sáng lung linh tiệc đêm — trọn vẹn tinh tế, đúng giờ và minh bạch ngân sách.",
+    "mediaType": "placeholder",
+    "mediaUrl": null,
+    "posterUrl": null
+  },
+  "serviceGroups": [
+    {
+      "id": "cuoi-hoi",
+      "number": "01",
+      "name": "Cưới Hỏi Trọn Gói",
+      "shortName": "Cưới hỏi trọn gói",
+      "tagline": "Tinh tế từ lễ gia tiên đến không gian đãi tiệc ngoài trời",
+      "description": "Hệ thống rạp voan không gian lớn, cổng hoa lụa & hoa tươi thiết kế riêng, bàn ghế Tiffany/Louis cao cấp và mâm quả lễ đám hỏi chuẩn phong tục.",
+      "highlights": [
+        "Rạp cưới không gian & Rạp voan",
+        "Cổng hoa thiết kế độc bản",
+        "Bàn ghế tiệc & Trang trí gia tiên",
+        "Lễ đám hỏi trọn gói"
+      ],
+      "previewImageUrl": null,
+      "placeholderVariant": "day-tent"
+    },
+    {
+      "id": "am-thanh-san-khau",
+      "number": "02",
+      "name": "Âm Thanh, Ánh Sáng & Sân Khấu",
+      "shortName": "Âm thanh & Sân khấu",
+      "tagline": "Thăng hoa cảm xúc tiệc đêm với hiệu ứng điện ảnh",
+      "description": "Dàn âm thanh Line-Array chuẩn hội trường, hệ thống ánh sáng ấm vàng Champagne, MC dẫn chương trình duyên dáng và hiệu ứng pháo sáng sân khấu an toàn.",
+      "highlights": [
+        "Loa Array & Đèn Moving Beam",
+        "MC song ngữ / truyền thống",
+        "Pháo sáng điện & Khói lạnh",
+        "Màn LED & Sân khấu hoa"
+      ],
+      "previewImageUrl": null,
+      "placeholderVariant": "sound-light"
+    },
+    {
+      "id": "sinh-nhat-su-kien",
+      "number": "03",
+      "name": "Sinh Nhật & Sự Kiện",
+      "shortName": "Sinh nhật & Sự kiện",
+      "tagline": "Ghi dấu những cột mốc đáng nhớ theo phong cách tinh giản sang trọng",
+      "description": "Thiết kế concept sinh nhật, thôi nôi, tân gia, khai trương và tiệc gia đình với bánh sinh nhật nghệ thuật đặt riêng cùng phụ kiện trang trí đồng bộ.",
+      "highlights": [
+        "Trang trí sinh nhật & Thôi nôi",
+        "Bánh sinh nhật nghệ thuật",
+        "Backdrop khai trương & Tân gia",
+        "Phụ kiện & Bàn Gallery"
+      ],
+      "previewImageUrl": null,
+      "placeholderVariant": "birthday"
+    }
+  ],
+  "services": [
+    {
+      "id": "rap-cuoi",
+      "slug": "rap-cuoi-cao-cap",
+      "groupId": "cuoi-hoi",
+      "name": "Rạp Cưới Không Gian & Rạp Voan Cao Cấp",
+      "shortDesc": "Khung truss hợp kim chắc chắn, trần voan lụa hai lớp thả đèn pha lê chuẩn thẩm mỹ tiệc ngày & đêm.",
+      "fullDesc": "Hệ thống rạp cưới Vui Hiền được thi công bằng khung giàn không gian chịu lực cao, bạt trần chống nóng 2 lớp kết hợp lớp voan lụa Kem Ấm / Trắng Sữa rủ mềm tự nhiên. Tối ưu linh hoạt cho cả sân nhà hẹp, ngõ nhỏ lẫn mặt bằng sân vườn rộng lớn.",
+      "unitLabel": "Tính theo số lượng mâm/bàn tiệc",
+      "pricingMode": "per_table",
+      "basePriceMin": 2500000,
+      "basePriceMax": 3500000,
+      "perTablePriceMin": 350000,
+      "perTablePriceMax": 520000,
+      "priceDisplay": "Từ 350.000đ – 520.000đ / mâm (đã gồm trần voan & đèn)",
+      "materials": "Khung giàn thép mạ kẽm / Truss nhôm, vải voan Hàn Quốc cao cấp, đèn chùm pha lê, dây đèn vàng ấm.",
+      "dimensions": "Khẩu độ linh hoạt từ 4m – 18m, cao đỉnh 4.2m – 6.5m, mở rộng theo số nhịp từ 5 đến 120+ mâm.",
+      "setupProcess": "Khảo sát đo mặt bằng miễn phí → Chốt bản phối tông màu → Dựng khung & hoàn thiện trước lễ 12–24 giờ.",
+      "featuredImageUrl": null,
+      "galleryImages": [],
+      "placeholderVariant": "day-tent",
+      "crossSellSlugs": [
+        "cong-hoa-cuoi",
+        "ban-ghe-tiec-cuoi",
+        "am-thanh-anh-sang"
+      ],
+      "popular": true
+    },
+    {
+      "id": "cong-cuoi",
+      "slug": "cong-hoa-cuoi",
+      "groupId": "cuoi-hoi",
+      "name": "Cổng Hoa Cưới Thiết Kế Độc Bản",
+      "shortDesc": "Cổng vòm nghệ thuật kết hoa lụa nhập khẩu hoặc hoa tươi 100%, đồng điệu bảng màu với rạp cưới.",
+      "fullDesc": "Tâm điểm đón khách đầu tiên của buổi lễ. Vui Hiền thiết kế đa dạng phom dáng: cổng vòm cổ điển, cổng bán nguyệt bất đối xứng, cổng lụa bay kết hợp bảng tên Cô Dâu – Chú Rể cắt CNC ánh kim vàng Champagne.",
+      "unitLabel": "Trọn bộ 01 cổng + bảng tên Welcome",
+      "pricingMode": "fixed",
+      "basePriceMin": 2200000,
+      "basePriceMax": 6500000,
+      "perTablePriceMin": 0,
+      "perTablePriceMax": 0,
+      "priceDisplay": "2.200.000đ – 6.500.000đ / bộ",
+      "materials": "Khung sắt nghệ thuật sơn tĩnh điện vàng đồng, hoa lụa cao cấp loại 1 hoặc hoa tươi Đà Lạt & nhập khẩu.",
+      "dimensions": "Rộng 2.8m – 4.2m × Cao 2.6m – 3.4m, có đế tạ giấu kín chống gió tuyệt đối.",
+      "setupProcess": "Chọn mã mẫu tại Thư viện → Phối màu đồng bộ rạp → Lắp dựng & chiếu đèn rọi điểm trước giờ đón khách.",
+      "featuredImageUrl": null,
+      "galleryImages": [],
+      "placeholderVariant": "floral-gate",
+      "crossSellSlugs": [
+        "rap-cuoi-cao-cap",
+        "le-dam-hoi-gia-tien",
+        "ban-ghe-tiec-cuoi"
+      ],
+      "popular": true
+    },
+    {
+      "id": "ban-ghe",
+      "slug": "ban-ghe-tiec-cuoi",
+      "groupId": "cuoi-hoi",
+      "name": "Bàn Ghế Tiệc Cưới Cao Cấp (Tiffany / Louis)",
+      "shortDesc": "Ghế Tiffany vàng Champagne, ghế Louis mạ PVD kèm khăn trải bàn linen kem, nơ voan & hoa bàn.",
+      "fullDesc": "Toàn bộ bàn tròn 1.6m / 1.8m và ghế Tiffany / Banquet của Vui Hiền luôn được giặt là phẳng phiu, khử khuẩn sạch sẽ trước mỗi buổi tiệc. Phối màu nơ lụa theo đúng yêu cầu: Kem, Hồng Phấn, Đỏ Đô hoặc Vàng Đồng.",
+      "unitLabel": "Tính theo số lượng mâm (6–10 ghế/mâm)",
+      "pricingMode": "per_table",
+      "basePriceMin": 0,
+      "basePriceMax": 0,
+      "perTablePriceMin": 220000,
+      "perTablePriceMax": 380000,
+      "priceDisplay": "220.000đ – 380.000đ / bộ bàn ghế hoàn thiện",
+      "materials": "Ghế Tiffany hợp kim/nhựa đúc nguyên khối, khăn trải gấm/linen kem cao cấp, nơ lụa & lọ hoa lụa đặt bàn.",
+      "dimensions": "Bàn tròn đường kính 1.4m – 1.8m hoặc bàn chữ nhật dài tiệc gia đình (phục vụ 6–10 khách/bàn).",
+      "setupProcess": "Sắp xếp theo sơ đồ lối đi tối ưu → Bọc áo ghế, thắt nơ thủ công → Cân chỉnh thẳng hàng chuẩn khách sạn.",
+      "featuredImageUrl": null,
+      "galleryImages": [],
+      "placeholderVariant": "banquet",
+      "crossSellSlugs": [
+        "rap-cuoi-cao-cap",
+        "cong-hoa-cuoi",
+        "phu-kien-su-kien"
+      ],
+      "popular": true
+    },
+    {
+      "id": "dam-hoi",
+      "slug": "le-dam-hoi-gia-tien",
+      "groupId": "cuoi-hoi",
+      "name": "Trang Trí Gia Tiên & Lễ Đám Hỏi Trọn Gói",
+      "shortDesc": "Phông gia tiên chữ Hỷ nghệ thuật, bàn hai họ bọc lụa, bộ ấm tách gốm sứ & tráp lễ ăn hỏi sang trọng.",
+      "fullDesc": "Giữ trọn nét trang nghiêm truyền thống trong diện mạo hiện đại thanh lịch. Bao gồm backdrop gia tiên, bàn thờ & bàn hai họ, 12 ghế bọc nơ đồng bộ, bộ ấm chén sứ trắng viền vàng, khay bánh kẹo và hoa tươi/lụa trang trí.",
+      "unitLabel": "Trọn gói không gian lễ gia tiên",
+      "pricingMode": "fixed",
+      "basePriceMin": 4500000,
+      "basePriceMax": 12000000,
+      "perTablePriceMin": 0,
+      "perTablePriceMax": 0,
+      "priceDisplay": "4.500.000đ – 12.000.000đ / gói",
+      "materials": "Vải voan cao cấp, khung CNC chữ Song Hỷ/Vu Quy/Tân Hôn, hoa lụa hoặc hoa sen/hoa hồng tươi, gốm sứ viền vàng.",
+      "dimensions": "Phù hợp mọi không gian phòng khách từ 3m – 6m bề ngang.",
+      "setupProcess": "Khảo sát phòng khách → Thiết kế tỷ lệ phông chuẩn bàn thờ gia đình → Thi công gọn gàng trước ngày lễ 1 ngày.",
+      "featuredImageUrl": null,
+      "galleryImages": [],
+      "placeholderVariant": "ancestral",
+      "crossSellSlugs": [
+        "cong-hoa-cuoi",
+        "rap-cuoi-cao-cap",
+        "mc-su-kien"
+      ]
+    },
+    {
+      "id": "am-thanh-anh-sang",
+      "slug": "am-thanh-anh-sang",
+      "groupId": "am-thanh-san-khau",
+      "name": "Hệ Thống Âm Thanh, Ánh Sáng & Sân Khấu",
+      "shortDesc": "Dàn loa Line-Array sống động, đèn Par LED/Moving Beam vàng ấm & sân khấu trải thảm sang trọng.",
+      "fullDesc": "Đảm bảo giọng phát biểu hai họ rõ nét, âm nhạc du dương khi đón khách và bùng nổ trọn vẹn ở tiệc đêm. Hệ thống đèn chiếu sáng được cân chỉnh nhiệt độ màu ấm 3200K–4000K giúp ảnh chụp và quay phim sắc nét, nịnh da.",
+      "unitLabel": "Gói thiết bị kèm kỹ thuật viên trực suốt tiệc",
+      "pricingMode": "fixed",
+      "basePriceMin": 4000000,
+      "basePriceMax": 11000000,
+      "perTablePriceMin": 0,
+      "perTablePriceMax": 0,
+      "priceDisplay": "4.000.000đ – 11.000.000đ / chương trình",
+      "materials": "Loa Line-Array công suất lớn, Mixer số, 04 Micro không dây cao cấp, dàn đèn Par LED Warm White & Moving Beam.",
+      "dimensions": "Bục sân khấu lắp ghép linh hoạt 3m×6m đến 4m×10m, cao 0.4m – 0.8m phủ thảm mới 100%.",
+      "setupProcess": "Lắp đặt & Soundcheck trước giờ lễ 3 tiếng → Kỹ thuật viên trực điều khiển xuyên suốt buổi tiệc.",
+      "featuredImageUrl": null,
+      "galleryImages": [],
+      "placeholderVariant": "sound-light",
+      "crossSellSlugs": [
+        "phao-sang-hieu-ung",
+        "mc-su-kien",
+        "rap-cuoi-cao-cap"
+      ],
+      "popular": true
+    },
+    {
+      "id": "mc-su-kien",
+      "slug": "mc-su-kien",
+      "groupId": "am-thanh-san-khau",
+      "name": "MC Dẫn Chương Trình Cưới Hỏi & Sự Kiện",
+      "shortDesc": "Đội ngũ MC duyên dáng, giọng nói truyền cảm, xử lý kịch bản lễ gia tiên và tiệc đãi khách chuyên nghiệp.",
+      "fullDesc": "MC của Vui Hiền không chỉ dẫn chương trình đúng nghi lễ truyền thống hai họ mà còn tinh tế kết nối cảm xúc gia đình, điều phối nhịp tiệc mượt mà, tạo điểm nhấn lịch sự và ấm cúng cho ngày trọng đại.",
+      "unitLabel": "Trọn chương trình (Kịch bản + Dẫn lễ)",
+      "pricingMode": "fixed",
+      "basePriceMin": 1800000,
+      "basePriceMax": 4500000,
+      "perTablePriceMin": 0,
+      "perTablePriceMax": 0,
+      "priceDisplay": "1.800.000đ – 4.500.000đ / buổi",
+      "materials": "Trang phục lịch sự đồng bộ tông màu tiệc (Vest Champagne/Đen hoặc Áo dài truyền thống), kịch bản cá nhân hóa.",
+      "dimensions": "Phục vụ lễ ăn hỏi, lễ đón dâu, tiệc cưới ngày/đêm, sinh nhật và lễ khai trương.",
+      "setupProcess": "Trao đổi thông tin hai họ → Gửi duyệt kịch bản chi tiết → Có mặt trước giờ G 60 phút để tổng duyệt.",
+      "featuredImageUrl": null,
+      "galleryImages": [],
+      "placeholderVariant": "mc-stage",
+      "crossSellSlugs": [
+        "am-thanh-anh-sang",
+        "phao-sang-hieu-ung",
+        "le-dam-hoi-gia-tien"
+      ]
+    },
+    {
+      "id": "phao-sang",
+      "slug": "phao-sang-hieu-ung",
+      "groupId": "am-thanh-san-khau",
+      "name": "Pháo Sáng Điện & Hiệu Ứng Sân Khấu",
+      "shortDesc": "Pháo điện không khói an toàn tuyệt đối, máy khói lạnh bồng bềnh & bắn kim tuyến khoảnh khắc cắt bánh.",
+      "fullDesc": "Tạo khung hình đắt giá nhất trong album cưới khi cô dâu chú rể tiến lên lễ đường, rót rượu champagne và nâng ly chúc mừng. Sử dụng pháo điện tia lạnh chuyên dụng, không mùi khét, không gây nóng hay cháy bạt rạp.",
+      "unitLabel": "Combo 6–12 quả pháo điện + Khói lạnh",
+      "pricingMode": "fixed",
+      "basePriceMin": 1500000,
+      "basePriceMax": 4200000,
+      "perTablePriceMin": 0,
+      "perTablePriceMax": 0,
+      "priceDisplay": "1.500.000đ – 4.200.000đ / gói hiệu ứng",
+      "materials": "Máy bắn pháo điện lạnh điều khiển từ xa đồng bộ, máy khói lạnh băng khô, pháo giấy kim tuyến vàng đồng.",
+      "dimensions": "Cột tia sáng cao 2m – 3.5m an toàn cho cả rạp ngoài trời lẫn hội trường trong nhà.",
+      "setupProcess": "Đấu nối kích nổ điện tử trước lễ → Kỹ thuật viên canh đúng nhịp MC hô khoảnh khắc vàng.",
+      "featuredImageUrl": null,
+      "galleryImages": [],
+      "placeholderVariant": "fireworks",
+      "crossSellSlugs": [
+        "am-thanh-anh-sang",
+        "mc-su-kien",
+        "rap-cuoi-cao-cap"
+      ]
+    },
+    {
+      "id": "trang-tri-sinh-nhat",
+      "slug": "trang-tri-sinh-nhat-su-kien",
+      "groupId": "sinh-nhat-su-kien",
+      "name": "Trang Trí Sinh Nhật, Thôi Nôi & Tiệc Gia Đình",
+      "shortDesc": "Backdrop nghệ thuật thiết kế riêng, bóng bay organic pastel – ánh kim, bàn Gallery kỷ niệm tinh tế.",
+      "fullDesc": "Mỗi bữa tiệc sinh nhật, đầy tháng, thôi nôi hay kỷ niệm ngày cưới đều được Vui Hiền lên concept cá nhân hóa theo tên, độ tuổi và sở thích của nhân vật chính, mang phong thái nhẹ nhàng chuẩn tạp chí.",
+      "unitLabel": "Trọn gói concept thiết kế & thi công",
+      "pricingMode": "fixed",
+      "basePriceMin": 2800000,
+      "basePriceMax": 9500000,
+      "perTablePriceMin": 0,
+      "perTablePriceMax": 0,
+      "priceDisplay": "2.800.000đ – 9.500.000đ / gói",
+      "materials": "Backdrop fomex/gỗ vòm cắt CNC, bóng chrome & pastel cao cấp chống nổ, trụ đôn bánh, đèn neon chữ tên.",
+      "dimensions": "Rộng 2.4m – 5m × Cao 2.2m – 2.8m, thi công linh hoạt tại nhà riêng, nhà hàng hoặc sân vườn.",
+      "setupProcess": "Lên mẫu thiết kế 2D duyệt trước → Sản xuất tại xưởng → Lắp đặt hoàn thiện trước tiệc 2 tiếng.",
+      "featuredImageUrl": null,
+      "galleryImages": [],
+      "placeholderVariant": "birthday",
+      "crossSellSlugs": [
+        "banh-sinh-nhat-nghe-thuat",
+        "phu-kien-su-kien",
+        "am-thanh-anh-sang"
+      ]
+    },
+    {
+      "id": "banh-sinh-nhat",
+      "slug": "banh-sinh-nhat-nghe-thuat",
+      "groupId": "sinh-nhat-su-kien",
+      "name": "Bánh Sinh Nhật & Bánh Cưới Nghệ Thuật",
+      "shortDesc": "Bánh fondant và bánh kem tươi thiết kế đồng bộ màu tiệc, hoa đường thủ công tinh xảo, vị thanh nhẹ.",
+      "fullDesc": "Được chế tác mới trong ngày từ nguyên liệu bơ sữa cao cấp, ít ngọt, phối màu Kem – Hồng Phấn – Vàng Lá tinh tế để trở thành điểm nhấn hoàn hảo trên bàn Gallery hay sân khấu cắt bánh.",
+      "unitLabel": "Theo kích thước 1 – 3 tầng đặt riêng",
+      "pricingMode": "fixed",
+      "basePriceMin": 850000,
+      "basePriceMax": 3800000,
+      "perTablePriceMin": 0,
+      "perTablePriceMax": 0,
+      "priceDisplay": "850.000đ – 3.800.000đ / bánh",
+      "materials": "Cốt bánh bông lan tươi, kem whipping ít ngọt / fondant nghệ thuật, hoa đường & lá vàng thực phẩm.",
+      "dimensions": "Bánh 1 tầng (size 18–24cm) đến bánh 3 tầng sự kiện sang trọng kèm chân đế đồng.",
+      "setupProcess": "Chốt hương vị & mẫu đồng bộ concept tiệc → Làm mới trong ngày → Giao bảo quản lạnh tận bàn tiệc.",
+      "featuredImageUrl": null,
+      "galleryImages": [],
+      "placeholderVariant": "cake",
+      "crossSellSlugs": [
+        "trang-tri-sinh-nhat-su-kien",
+        "phu-kien-su-kien",
+        "phao-sang-hieu-ung"
+      ]
+    },
+    {
+      "id": "phu-kien-su-kien",
+      "slug": "phu-kien-su-kien",
+      "groupId": "sinh-nhat-su-kien",
+      "name": "Phụ Kiện Bàn Gallery & Cho Thuê Thiết Bị Sự Kiện",
+      "shortDesc": "Thùng tiền cưới pha lê, bàn lễ tân, quạt điều hòa hơi nước, thảm lối đi gương & phụ kiện trang trí lẻ.",
+      "fullDesc": "Cung cấp đầy đủ thiết bị hỗ trợ giúp buổi tiệc vận hành trọn vẹn trong mọi điều kiện thời tiết: quạt điều hòa công suất lớn, máy phát điện dự phòng, bàn Gallery đón khách, lối đi trải thảm gương và cột hoa dẫn lối.",
+      "unitLabel": "Gói phụ kiện đồng bộ hoặc thuê lẻ",
+      "pricingMode": "fixed",
+      "basePriceMin": 1200000,
+      "basePriceMax": 4500000,
+      "perTablePriceMin": 0,
+      "perTablePriceMax": 0,
+      "priceDisplay": "1.200.000đ – 4.500.000đ / gói",
+      "materials": "Thảm gương mica bóng, cột hoa pha lê, khung ảnh mạ vàng, quạt hơi nước công nghiệp chạy êm.",
+      "dimensions": "Cung cấp theo thực tế số lượng khách và chiều dài lối đi sân khấu.",
+      "setupProcess": "Bổ sung linh hoạt theo đơn hàng chính → Bàn giao sạch đẹp & thu dọn nhanh gọn sau tiệc.",
+      "featuredImageUrl": null,
+      "galleryImages": [],
+      "placeholderVariant": "accessories",
+      "crossSellSlugs": [
+        "rap-cuoi-cao-cap",
+        "ban-ghe-tiec-cuoi",
+        "trang-tri-sinh-nhat-su-kien"
+      ]
+    }
+  ],
+  "lookbook": [
+    {
+      "id": "lb-1",
+      "code": "VH-LB01",
+      "title": "Nắng Chiều Voan Kem",
+      "collection": "Bộ Sưu Tập Rạp Voan",
+      "subtitle": "Rạp không gian trần voan lụa hai lớp kết hợp đèn chùm pha lê và hoa hồng kem cổ điển.",
+      "space": "day",
+      "tone": "kem-trang",
+      "imageUrl": null,
+      "placeholderVariant": "day-tent",
+      "specs": "Khẩu độ 10m × 24m • 35 Mâm tiệc • Tông Kem Ấm & Champagne"
+    },
+    {
+      "id": "lb-2",
+      "code": "VH-LB02",
+      "title": "Cổng Vòm Hoa Lụa Phấn",
+      "collection": "Bộ Sưu Tập Cổng Cưới",
+      "subtitle": "Cổng vòm bất đối xứng mềm mại sắc Hồng Phấn Dịu đón nắng mai, bảng tên ánh kim tinh xảo.",
+      "space": "day",
+      "tone": "hong-phan",
+      "imageUrl": null,
+      "placeholderVariant": "floral-gate",
+      "specs": "Kích thước 3.6m × 3.2m • Hoa lụa nhập khẩu • Phối lụa tơ mềm"
+    },
+    {
+      "id": "lb-3",
+      "code": "VH-LB03",
+      "title": "Dạ Tiệc Ánh Kim & Pháo Sáng",
+      "collection": "Bộ Sưu Tập Tiệc Đêm",
+      "subtitle": "Sân khấu tiệc tối bừng sáng với hàng nghìn bóng đèn vàng ấm 3200K và 8 cột pháo điện lạnh.",
+      "space": "night",
+      "tone": "vang-dong",
+      "imageUrl": null,
+      "placeholderVariant": "night-stage",
+      "specs": "Sân khấu 4m × 8m • Loa Line-Array • Pháo điện không khói"
+    },
+    {
+      "id": "lb-4",
+      "code": "VH-LB04",
+      "title": "Gia Tiên Son Sắc Truyền Thống",
+      "collection": "Bộ Sưu Tập Lễ Đám Hỏi",
+      "subtitle": "Giao hòa giữa nét trang nghiêm cổ truyền và ngôn ngữ thẩm mỹ hiện đại, tối giản thanh tao.",
+      "space": "day",
+      "tone": "do-do",
+      "imageUrl": null,
+      "placeholderVariant": "ancestral",
+      "specs": "Phông gia tiên 4m • Bàn 2 họ 12 ghế • Bộ ấm tách viền vàng"
+    },
+    {
+      "id": "lb-5",
+      "code": "VH-LB05",
+      "title": "Bàn Tiệc Tiffany Ánh Nến",
+      "collection": "Bộ Sưu Tập Tiệc Ngoài Trời",
+      "subtitle": "Lối sắp đặt bàn tiệc tinh gọn, ghế Tiffany Champagne thắt nơ voan dài đầy lãng mạn.",
+      "space": "night",
+      "tone": "kem-trang",
+      "imageUrl": null,
+      "placeholderVariant": "banquet",
+      "specs": "Ghế Tiffany Champagne • Khăn Linen Kem • Lối đi thảm gương"
+    }
+  ],
+  "gallery": [
+    {
+      "id": "gal-1",
+      "code": "VH-RC01",
+      "title": "Rạp Voan Kem Nắng Sáng — 40 Mâm",
+      "category": "rap-voan",
+      "tone": "kem-trang",
+      "space": "day",
+      "aspect": "tall",
+      "mediaType": "image",
+      "imageUrl": null,
+      "placeholderVariant": "day-tent",
+      "location": "Tư gia nhà gái • 40 mâm tiệc",
+      "description": "Rạp khung truss 10m phủ trần voan lụa 2 tầng, thả đèn pha lê đồng bộ bàn ghế Tiffany kem.",
+      "featuredHome": true
+    },
+    {
+      "id": "gal-2",
+      "code": "VH-CH02",
+      "title": "Cổng Hoa Vòm Hồng Phấn & Lụa Bay",
+      "category": "cong-hoa",
+      "tone": "hong-phan",
+      "space": "day",
+      "aspect": "portrait",
+      "mediaType": "image",
+      "imageUrl": null,
+      "placeholderVariant": "floral-gate",
+      "location": "Mặt tiền sân nhà • Rộng 3.8m",
+      "description": "Thiết kế vòm đôi bất đối xứng kết hoa hồng phấn, mao lương trắng và dải voan mềm.",
+      "featuredHome": true
+    },
+    {
+      "id": "gal-3",
+      "code": "VH-GT03",
+      "title": "Lễ Gia Tiên Tông Đỏ Đô & Vàng Đồng",
+      "category": "ban-ghe-gia-tien",
+      "tone": "do-do",
+      "space": "day",
+      "aspect": "square",
+      "mediaType": "image",
+      "imageUrl": null,
+      "placeholderVariant": "ancestral",
+      "location": "Phòng khách tư gia • Lễ Vu Quy",
+      "description": "Phông chữ Hỷ cắt nổi CNC ánh kim kết hợp hoa sen lụa và bộ bàn ghế hai họ trang trọng.",
+      "featuredHome": true
+    },
+    {
+      "id": "gal-4",
+      "code": "VH-BG04",
+      "title": "Bàn Tiệc Tiffany Kem & Nơ Voan Dài",
+      "category": "ban-ghe-gia-tien",
+      "tone": "kem-trang",
+      "space": "day",
+      "aspect": "wide",
+      "mediaType": "image",
+      "imageUrl": null,
+      "placeholderVariant": "banquet",
+      "location": "Không gian sân vườn • 30 mâm",
+      "description": "Bàn tròn 1.6m phủ khăn linen kem tinh tươm, ghế Tiffany Champagne và hoa bàn đồng bộ.",
+      "featuredHome": true
+    },
+    {
+      "id": "gal-5",
+      "code": "VH-SK05",
+      "title": "Sân Khấu Tiệc Đêm & Pháo Sáng Vàng Đồng",
+      "category": "san-khau-phao-sang",
+      "tone": "vang-dong",
+      "space": "night",
+      "aspect": "tall",
+      "mediaType": "video",
+      "imageUrl": null,
+      "placeholderVariant": "night-stage",
+      "location": "Tiệc cưới buổi tối • 50 mâm",
+      "description": "Khoảnh khắc cô dâu chú rể nâng ly giữa 8 cột pháo điện lạnh và hệ đèn Moving Beam ấm áp.",
+      "featuredHome": true
+    },
+    {
+      "id": "gal-6",
+      "code": "VH-RC06",
+      "title": "Rạp Đèn Sao Lung Linh Tiệc Tối",
+      "category": "rap-voan",
+      "tone": "vang-dong",
+      "space": "night",
+      "aspect": "portrait",
+      "mediaType": "image",
+      "imageUrl": null,
+      "placeholderVariant": "sound-light",
+      "location": "Sân vận động xã • 65 mâm",
+      "description": "Hệ thống rạp không gian lớn phủ lưới đèn sao vàng ấm kết hợp dàn loa Array chuẩn hội trường.",
+      "featuredHome": true
+    },
+    {
+      "id": "gal-7",
+      "code": "VH-PS07",
+      "title": "Hiệu Ứng Khói Lạnh & Pháo Điện Sân Khấu",
+      "category": "san-khau-phao-sang",
+      "tone": "kem-trang",
+      "space": "night",
+      "aspect": "wide",
+      "mediaType": "video",
+      "imageUrl": null,
+      "placeholderVariant": "fireworks",
+      "location": "Tiệc tối tư gia • Sân khấu 8m",
+      "description": "Lối đi thảm gương phản chiếu ánh đèn vàng ấm và làn khói lạnh bồng bềnh không mùi.",
+      "featuredHome": true
+    },
+    {
+      "id": "gal-8",
+      "code": "VH-SN08",
+      "title": "Tiệc Sinh Nhật & Bánh Nghệ Thuật Hồng Phấn",
+      "category": "sinh-nhat-su-kien",
+      "tone": "hong-phan",
+      "space": "night",
+      "aspect": "square",
+      "mediaType": "image",
+      "imageUrl": null,
+      "placeholderVariant": "birthday",
+      "location": "Tiệc gia đình • Concept riêng",
+      "description": "Backdrop vòm hiện đại, bóng bay organic pastel – chrome vàng đồng và bánh 2 tầng đặt riêng.",
+      "featuredHome": true
+    },
+    {
+      "id": "gal-9",
+      "code": "VH-SN09",
+      "title": "Bánh Cưới 3 Tầng Hoa Đường Thủ Công",
+      "category": "sinh-nhat-su-kien",
+      "tone": "kem-trang",
+      "space": "day",
+      "aspect": "portrait",
+      "mediaType": "image",
+      "imageUrl": null,
+      "placeholderVariant": "cake",
+      "location": "Bàn Gallery đón khách",
+      "description": "Bánh thiết kế tông trắng kem điểm lá vàng thực phẩm và hoa hồng phấn ăn được.",
+      "featuredHome": false
+    },
+    {
+      "id": "gal-10",
+      "code": "VH-CH10",
+      "title": "Cổng Hoa Cưới Đỏ Đô Quý Phái",
+      "category": "cong-hoa",
+      "tone": "do-do",
+      "space": "day",
+      "aspect": "portrait",
+      "mediaType": "image",
+      "imageUrl": null,
+      "placeholderVariant": "floral-gate",
+      "location": "Lễ Tân Hôn • Mặt tiền 4m",
+      "description": "Tông đỏ rượu vang phối điểm vàng đồng sang trọng, hợp phong thủy và nổi bật khi lên hình.",
+      "featuredHome": false
+    }
+  ],
+  "beforeAfter": [
+    {
+      "id": "ba-1",
+      "code": "VH-BA01",
+      "title": "Biến Hóa Sân Bê Tông Tư Gia Thành Rạp Voan 35 Mâm",
+      "location": "Mặt bằng sân nhà phố rộng 8m × 20m",
+      "areaSpec": "160 m² • Địa hình dốc nhẹ & có cây xanh góc sân",
+      "setupDuration": "Thi công hoàn thiện trong 6 giờ",
+      "space": "day",
+      "beforeLabel": "Trước — Mặt bằng sân trống",
+      "afterLabel": "Sau — Rạp voan Vui Hiền hoàn thiện",
+      "beforeImageUrl": null,
+      "afterImageUrl": null,
+      "description": "Đội ngũ kỹ thuật xử lý chênh cốt nền bằng chân tăng chỉnh chuyên dụng, ôm gọn tán cây mà vẫn đảm bảo trần voan cao thoáng 4.8m và lối đi trải thảm thẳng tắp."
+    },
+    {
+      "id": "ba-2",
+      "code": "VH-BA02",
+      "title": "Khoảng Sân Tối Biến Thành Dạ Tiệc Ánh Sáng & Pháo Sáng",
+      "location": "Sân nhà văn hóa khu dân cư • 55 Mâm",
+      "areaSpec": "280 m² • Tiệc đêm ngoài trời",
+      "setupDuration": "Thi công & soundcheck trong 8 giờ",
+      "space": "night",
+      "beforeLabel": "Trước — Khoảng sân trống ban chiều",
+      "afterLabel": "Sau — Sân khấu & rạp đèn sao tiệc tối",
+      "beforeImageUrl": null,
+      "afterImageUrl": null,
+      "description": "Từ mặt sân trống thiếu sáng, Vui Hiền dựng trọn hệ khung truss 12m, lưới đèn sao ấm áp, sân khấu hoa 8m, dàn loa Array và 8 trụ pháo điện lạnh rực rỡ."
+    },
+    {
+      "id": "ba-1795737036764",
+      "code": "VH-BA03",
+      "title": "test",
+      "location": "Sân nhà tư gia • 30 mâm",
+      "areaSpec": "150 m²",
+      "setupDuration": "Thi công hoàn thiện trong 6 giờ",
+      "space": "day",
+      "beforeLabel": "Trước — Mặt bằng sân trống",
+      "afterLabel": "Sau — Vui Hiền hoàn thiện",
+      "beforeImageUrl": null,
+      "afterImageUrl": null,
+      "description": "Biến hóa mặt bằng thực tế thành không gian tiệc cưới sang trọng đúng giờ."
+    }
+  ],
+  "packages": [
+    {
+      "id": "co-ban",
+      "name": "Gói Cơ Bản",
+      "subtitle": "Gọn gàng, ấm cúng & tối ưu ngân sách",
+      "priceLabel": "Từ 14.5 triệu",
+      "priceNote": "Áp dụng tiêu chuẩn ~20 mâm tiệc",
+      "recommendedTables": "15 – 25 mâm",
+      "featured": false,
+      "includedServiceIds": [
+        "rap-cuoi",
+        "cong-cuoi",
+        "ban-ghe"
+      ],
+      "features": [
+        "Rạp cưới khung chắc chắn, trần voan 1 lớp tinh tế",
+        "01 Cổng hoa lụa cao cấp + Bảng tên Cô Dâu Chú Rể",
+        "20 bộ bàn tròn khăn kem & ghế bọc nơ đồng bộ",
+        "Đèn chiếu sáng cơ bản & thảm đỏ/kem lối đi",
+        "Miễn phí khảo sát mặt bằng & tháo dỡ sạch sẽ"
+      ]
+    },
+    {
+      "id": "tieu-chuan",
+      "name": "Gói Tiêu Chuẩn",
+      "subtitle": "Đầy đủ nghi lễ gia tiên & tiệc đãi khách",
+      "priceLabel": "Từ 24.5 triệu",
+      "priceNote": "Áp dụng tiêu chuẩn ~30 mâm tiệc",
+      "recommendedTables": "25 – 40 mâm",
+      "featured": false,
+      "includedServiceIds": [
+        "rap-cuoi",
+        "cong-cuoi",
+        "ban-ghe",
+        "dam-hoi",
+        "am-thanh-anh-sang"
+      ],
+      "features": [
+        "Rạp cưới không gian trần voan lụa 2 lớp + đèn chùm",
+        "01 Cổng hoa vòm thiết kế đồng màu tiệc",
+        "30 bộ bàn ghế Banquet/Tiffany nơ voan cao cấp",
+        "Trang trí Lễ Gia Tiên tiêu chuẩn tại phòng khách",
+        "Hệ thống âm thanh tiêu chuẩn + 02 Micro không dây",
+        "Cam kết thi công hoàn thiện trước lễ 18 giờ"
+      ]
+    },
+    {
+      "id": "cao-cap",
+      "name": "Gói Cao Cấp Signature",
+      "subtitle": "Chuẩn thẩm mỹ Editorial Luxury được chọn nhiều nhất",
+      "priceLabel": "Từ 38.5 triệu",
+      "priceNote": "Áp dụng tiêu chuẩn ~40 mâm tiệc",
+      "recommendedTables": "35 – 60 mâm",
+      "featured": true,
+      "badge": "Phổ biến nhất",
+      "includedServiceIds": [
+        "rap-cuoi",
+        "cong-cuoi",
+        "ban-ghe",
+        "dam-hoi",
+        "am-thanh-anh-sang",
+        "mc-su-kien",
+        "phao-sang"
+      ],
+      "features": [
+        "Rạp không gian lớn trần voan lụa thả đèn pha lê + đèn sao",
+        "Cổng hoa nghệ thuật cỡ lớn + Bàn Gallery đón khách",
+        "40 bộ bàn linen Kem + Ghế Tiffany Vàng Champagne",
+        "Trang trí Gia Tiên cao cấp đồng bộ concept",
+        "Âm thanh Line-Array + Đèn Moving Beam vàng ấm 3200K",
+        "01 MC dẫn chương trình chuyên nghiệp + 08 trụ Pháo sáng lạnh",
+        "Tặng lối đi thảm gương & 02 quạt điều hòa hơi nước"
+      ]
+    },
+    {
+      "id": "vip",
+      "name": "Gói VIP Bespoke",
+      "subtitle": "Thiết kế độc bản trọn gói từ A–Z không giới hạn",
+      "priceLabel": "Từ 62 triệu",
+      "priceNote": "Cá nhân hóa hoàn toàn theo mặt bằng & concept",
+      "recommendedTables": "50 – 120+ mâm",
+      "featured": false,
+      "badge": "Độc bản",
+      "includedServiceIds": [
+        "rap-cuoi",
+        "cong-cuoi",
+        "ban-ghe",
+        "dam-hoi",
+        "am-thanh-anh-sang",
+        "mc-su-kien",
+        "phao-sang",
+        "banh-sinh-nhat",
+        "phu-kien-su-kien"
+      ],
+      "features": [
+        "Lên phối cảnh thiết kế riêng cho không gian tiệc ngày & đêm",
+        "Rạp Truss nhịp lớn, trần voan nghệ thuật kết hoa tươi điểm nhấn",
+        "Cổng hoa tươi/lụa ngoại nhập cỡ đại + Backdrop chụp ảnh 6m",
+        "Ghế Tiffany/Louis cao cấp toàn bộ tiệc + hoa tươi từng bàn",
+        "Dàn âm thanh hội trường + Ánh sáng sân khấu điện ảnh + Khói lạnh",
+        "MC song ngữ/chuyên nghiệp + Bánh cưới 3 tầng nghệ thuật",
+        "Quản lý dự án trực chiến riêng suốt 48 giờ diễn ra đại lễ"
+      ]
+    }
+  ],
+  "individualPrices": [
+    {
+      "id": "ind-cuoi-hoi",
+      "title": "Nhóm 1 — Rạp cưới, Cổng hoa, Bàn ghế & Gia tiên",
+      "items": [
+        {
+          "name": "Rạp cưới khung truss trần voan lụa 2 lớp",
+          "unit": "m² / mâm",
+          "priceRange": "350.000đ – 520.000đ / mâm",
+          "note": "Đã gồm bạt chống nóng & đèn chiếu"
+        },
+        {
+          "name": "Cổng hoa lụa cao cấp thiết kế vòm",
+          "unit": "Bộ",
+          "priceRange": "2.200.000đ – 4.500.000đ",
+          "note": "Tặng kèm bảng tên Welcome CNC"
+        },
+        {
+          "name": "Cổng hoa tươi thiết kế theo mẫu riêng",
+          "unit": "Bộ",
+          "priceRange": "5.500.000đ – 12.000.000đ",
+          "note": "Hoa tươi Đà Lạt / nhập khẩu"
+        },
+        {
+          "name": "Bộ bàn tròn 1.6m + 10 ghế Banquet áo trắng nơ lụa",
+          "unit": "Bộ",
+          "priceRange": "220.000đ – 280.000đ",
+          "note": "Kèm hoa bàn & khăn trải phẳng"
+        },
+        {
+          "name": "Bộ bàn tròn linen kem + 10 ghế Tiffany Champagne",
+          "unit": "Bộ",
+          "priceRange": "320.000đ – 380.000đ",
+          "note": "Nơ voan mềm theo bảng màu"
+        },
+        {
+          "name": "Trang trí Lễ Gia Tiên trọn gói tại nhà",
+          "unit": "Gói",
+          "priceRange": "4.500.000đ – 12.000.000đ",
+          "note": "Gồm phông, bàn 2 họ, ấm tách"
+        }
+      ]
+    },
+    {
+      "id": "ind-am-thanh",
+      "title": "Nhóm 2 — Âm thanh, Ánh sáng, Sân khấu, MC & Pháo sáng",
+      "items": [
+        {
+          "name": "Dàn âm thanh tiệc cưới tiêu chuẩn (20–40 mâm)",
+          "unit": "Chương trình",
+          "priceRange": "4.000.000đ – 6.500.000đ",
+          "note": "Kèm kỹ thuật viên trực suốt lễ"
+        },
+        {
+          "name": "Dàn âm thanh Line-Array & Ánh sáng tiệc đêm",
+          "unit": "Chương trình",
+          "priceRange": "7.500.000đ – 11.000.000đ",
+          "note": "Đèn Par LED & Moving Beam 3200K"
+        },
+        {
+          "name": "Bục sân khấu phủ thảm mới + Backdrop hoa sân khấu",
+          "unit": "Bộ",
+          "priceRange": "3.500.000đ – 8.000.000đ",
+          "note": "Tùy kích thước 6m – 10m"
+        },
+        {
+          "name": "MC dẫn chương trình cưới hỏi chuyên nghiệp",
+          "unit": "Buổi",
+          "priceRange": "1.800.000đ – 4.500.000đ",
+          "note": "Đã gồm soạn kịch bản hai họ"
+        },
+        {
+          "name": "Combo Pháo điện lạnh sân khấu (06 – 12 trụ)",
+          "unit": "Combo",
+          "priceRange": "1.500.000đ – 3.000.000đ",
+          "note": "Không khói, an toàn tuyệt đối"
+        },
+        {
+          "name": "Máy tạo khói lạnh lối đi & sân khấu",
+          "unit": "Buổi",
+          "priceRange": "1.200.000đ – 1.800.000đ",
+          "note": "Bồng bềnh mặt sàn, không mùi"
+        }
+      ]
+    },
+    {
+      "id": "ind-sinh-nhat",
+      "title": "Nhóm 3 — Sinh nhật, Bánh nghệ thuật & Phụ kiện sự kiện",
+      "items": [
+        {
+          "name": "Trang trí Backdrop sinh nhật / thôi nôi trọn gói",
+          "unit": "Gói",
+          "priceRange": "2.800.000đ – 9.500.000đ",
+          "note": "Thiết kế 2D duyệt mẫu trước"
+        },
+        {
+          "name": "Bánh sinh nhật / bánh cưới thiết kế riêng (1–3 tầng)",
+          "unit": "Bánh",
+          "priceRange": "850.000đ – 3.800.000đ",
+          "note": "Giao lạnh tận bàn tiệc"
+        },
+        {
+          "name": "Quạt điều hòa hơi nước công nghiệp",
+          "unit": "Chiếc / Ngày",
+          "priceRange": "280.000đ – 350.000đ",
+          "note": "Làm mát êm, giảm 5–7°C"
+        },
+        {
+          "name": "Lối đi thảm gương + 06 trụ hoa dẫn lối",
+          "unit": "Gói",
+          "priceRange": "2.000.000đ – 3.500.000đ",
+          "note": "Sang trọng nổi bật khi lên ảnh"
+        },
+        {
+          "name": "Bàn Gallery đón khách & thùng tiền pha lê",
+          "unit": "Bộ",
+          "priceRange": "1.200.000đ – 2.500.000đ",
+          "note": "Đồng bộ tông màu cổng hoa"
+        }
+      ]
+    }
+  ],
+  "testimonials": [
+    {
+      "id": "test-1",
+      "coupleName": "Minh Quân & Thảo Vy",
+      "eventTitle": "Lễ Thành Hôn • 45 Mâm Tiệc Ngày & Đêm",
+      "location": "Gia đình nhà trai",
+      "quote": "Sân nhà mình khá hẹp và có vướng góc cây nên cả nhà lo lắm. Vậy mà anh em Vui Hiền khảo sát kỹ từng centimet, dựng rạp voan kem lên đẹp y như khu nghỉ dưỡng, đúng giờ từng phút và không phát sinh thêm đồng nào.",
+      "avatarUrl": null,
+      "serviceTags": [
+        {
+          "label": "Rạp cưới cao cấp",
+          "slug": "rap-cuoi-cao-cap"
+        },
+        {
+          "label": "Cổng hoa cưới",
+          "slug": "cong-hoa-cuoi"
+        },
+        {
+          "label": "Pháo sáng sân khấu",
+          "slug": "phao-sang-hieu-ung"
+        }
+      ],
+      "rating": 5
+    },
+    {
+      "id": "test-2",
+      "coupleName": "Gia đình Anh Đức & Chị Hạnh",
+      "eventTitle": "Lễ Vu Quy & Đãi Tiệc 35 Mâm",
+      "location": "Gia đình nhà gái",
+      "quote": "Điểm mình ưng nhất là công cụ dự toán giá rõ ràng ngay từ đầu và sự chỉn chu của đội ngũ. Từ phông gia tiên, từng chiếc nơ ghế Tiffany đến dàn ánh sáng tiệc tối đều mềm mại, tinh tế — họ hàng ai cũng khen sang.",
+      "avatarUrl": null,
+      "serviceTags": [
+        {
+          "label": "Lễ đám hỏi & Gia tiên",
+          "slug": "le-dam-hoi-gia-tien"
+        },
+        {
+          "label": "Bàn ghế Tiffany",
+          "slug": "ban-ghe-tiec-cuoi"
+        },
+        {
+          "label": "Âm thanh & Ánh sáng",
+          "slug": "am-thanh-anh-sang"
+        }
+      ],
+      "rating": 5
+    },
+    {
+      "id": "test-3",
+      "coupleName": "Hoàng Nam & Ngọc Ánh",
+      "eventTitle": "Tiệc Cưới Sân Vườn Tối • 50 Mâm",
+      "location": "Tiệc tối ngoài trời",
+      "quote": "Khoảnh khắc bước lên sân khấu giữa làn khói lạnh và 8 cột pháo sáng vàng ấm thực sự vỡ òa cảm xúc. Anh MC dẫn cực kỳ duyên dáng, lễ nghi chuẩn mực mà vẫn rất gần gũi với cả hai gia đình.",
+      "avatarUrl": null,
+      "serviceTags": [
+        {
+          "label": "Âm thanh & Sân khấu",
+          "slug": "am-thanh-anh-sang"
+        },
+        {
+          "label": "MC chuyên nghiệp",
+          "slug": "mc-su-kien"
+        },
+        {
+          "label": "Pháo sáng điện",
+          "slug": "phao-sang-hieu-ung"
+        }
+      ],
+      "rating": 5
+    },
+    {
+      "id": "test-4",
+      "coupleName": "Chị Thanh Mai",
+      "eventTitle": "Tiệc Thôi Nôi & Sinh Nhật Bé Gia Bảo",
+      "location": "Tiệc gia đình ấm cúng",
+      "quote": "Từng đặt cưới của em gái ở Vui Hiền nên đến thôi nôi bé mình giao trọn gói tiếp. Tông kem hồng phấn nhẹ nhàng, bánh sinh nhật đặt riêng vừa đẹp vừa thanh ngọt, bàn Gallery lên ảnh như tạp chí luôn.",
+      "avatarUrl": null,
+      "serviceTags": [
+        {
+          "label": "Trang trí sinh nhật",
+          "slug": "trang-tri-sinh-nhat-su-kien"
+        },
+        {
+          "label": "Bánh nghệ thuật",
+          "slug": "banh-sinh-nhat-nghe-thuat"
+        }
+      ],
+      "rating": 5
+    }
+  ],
+  "team": [
+    {
+      "id": "team-1",
+      "name": "Đội Ngũ Thi Công Rạp & Kết Cấu",
+      "role": "Kỹ Thuật Lắp Dựng Chuyên Nghiệp",
+      "experience": "10+ năm kinh nghiệm thực chiến",
+      "bio": "Am hiểu mọi địa hình từ sân nhà phố chật hẹp, ngõ nhỏ đến mặt bằng sân vườn rộng. Luôn đảm bảo khung giàn an toàn tuyệt đối, căng phẳng bạt voan và hoàn thiện trước giờ lễ.",
+      "imageUrl": null,
+      "placeholderVariant": "team"
+    },
+    {
+      "id": "team-2",
+      "name": "Tổ Thiết Kế Hoa & Thẩm Mỹ Không Gian",
+      "role": "Florist & Styling Concept",
+      "experience": "Cập nhật xu hướng Editorial mới nhất",
+      "bio": "Chăm chút từng nếp rủ voan lụa, bảng màu hoa tươi/hoa lụa nhập khẩu và tỷ lệ ánh sáng để mỗi công trình là một khung hình đáng nhớ cả ban ngày lẫn buổi tối.",
+      "imageUrl": null,
+      "placeholderVariant": "floral-gate"
+    },
+    {
+      "id": "team-3",
+      "name": "Ban Điều Phối Âm Thanh, Ánh Sáng & MC",
+      "role": "Vận Hành Sân Khấu & Cảm Xúc",
+      "experience": "Hơn 500+ đại lễ & sự kiện thành công",
+      "bio": "Túc trực xuyên suốt chương trình, canh chuẩn từng nhịp nhạc tiến lễ, hiệu ứng pháo sáng và lời dẫn ấm áp giúp hai họ hoàn toàn thảnh thơi đón khách.",
+      "imageUrl": null,
+      "placeholderVariant": "mc-stage"
+    }
+  ],
+  "leads": [
+    {
+      "id": "lead-demo-1",
+      "customerName": "Nguyễn Minh Tuấn (Khách mẫu)",
+      "phone": "0988 123 456",
+      "eventDate": "2026-12-20",
+      "tableCount": 40,
+      "selectedServiceIds": [
+        "rap-cuoi",
+        "cong-cuoi",
+        "ban-ghe",
+        "am-thanh-anh-sang",
+        "phao-sang"
+      ],
+      "selectedServiceNames": [
+        "Rạp Cưới Không Gian & Rạp Voan Cao Cấp",
+        "Cổng Hoa Cưới Thiết Kế Độc Bản",
+        "Bàn Ghế Tiệc Cưới Cao Cấp (Tiffany / Louis)",
+        "Hệ Thống Âm Thanh, Ánh Sáng & Sân Khấu",
+        "Pháo Sáng Điện & Hiệu Ứng Sân Khấu"
+      ],
+      "selectedPackageName": "Gói Cao Cấp Signature",
+      "estimatedMin": 33000000,
+      "estimatedMax": 52000000,
+      "notes": "Cần khảo sát mặt bằng sân trước 8m×18m vào sáng Chủ Nhật, mong muốn tông Kem – Champagne.",
+      "status": "confirmed",
+      "createdAt": "2026-11-26T09:15:00.000Z"
+    }
+  ]
+}
