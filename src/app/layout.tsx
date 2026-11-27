@@ -3,6 +3,7 @@ import "./globals.css";
 import { readCmsData } from "@/lib/cms";
 import { CmsProvider } from "@/context/CmsContext";
 import { SmoothScrollProvider } from "@/components/motion/SmoothScrollProvider";
+import { SplitCurtainIntro } from "@/components/motion/SplitCurtainIntro";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { StickyActionBar } from "@/components/StickyActionBar";
@@ -33,6 +34,7 @@ export default function RootLayout({
       <body className="font-body bg-[#FAF7F2] text-[#3A322F] antialiased selection:bg-[#C59B6D]/25">
         <CmsProvider initialData={initialCms}>
           <SmoothScrollProvider>
+            <SplitCurtainIntro />
             <Header />
             <main className="min-h-screen">{children}</main>
             <Footer />
