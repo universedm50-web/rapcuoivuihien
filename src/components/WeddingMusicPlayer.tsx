@@ -2,12 +2,12 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { Disc3, Music, Pause, Play, Volume2, VolumeX } from "lucide-react";
+import { Disc3, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { useCms } from "@/context/CmsContext";
 
 /**
- * Soft felt-piano romantic 6/8 wedding waltz synth fallback (Web Audio API)
- * used gracefully until a custom .mp3 track is uploaded in Admin CMS.
+ * Warm felt-piano romantic 6/8 wedding waltz synth fallback (Web Audio API)
+ * tuned for clear, warm playback on both iPhone/Android speakers and desktop.
  */
 class RomanticPianoFallback {
   private ctx: AudioContext | null = null;
@@ -24,79 +24,108 @@ class RomanticPianoFallback {
     [233.08, 293.66, 349.23, 466.16, 587.33, 466.16], // Bb maj
     [174.61, 220.0, 261.63, 349.23, 440.0, 523.25], // F maj
     [130.81, 196.0, 261.63, 329.63, 392.0, 329.63], // C maj
-    [233.08, 293.66, 349.23, 466.16, 440.0, 349.23], // Bb -> F
-    [130.81, 196.0, 261.63, 329.63, 392.0, 523.25], // C7 resolve
+    [233.08, 293.66, 349.23, 466.16, 587.33, 466.16], // Bb maj
+    [130.81, 196.0, 261.63, 329.63, 392.0, 523.25], // C resolve
   ];
 
-  start() {
-    if (this.running || typeof window === "undefined") return;
+  private playSingleNote() {
+    if (!this.running || !this.ctx || !this.masterGain) return;
+    if (this.ctx.state !== "running") return;
+
+    const chordIdx = Math.floor(this.step / 6) % this.chords.length;
+    const noteIdx = this.step % 6;
+    const freq = this.chords[chordIdx][noteIdx];
+
+    const t = this.ctx.currentTime;
+    const osc = this.ctx.createOscillator();
+    const harmonic = this.ctx.createOscillator();
+    const filter = this.ctx.createBiquadFilter();
+    const env = this.ctx.createGain();
+    const harmGain = this.ctx.createGain();
+
+    // Warm felt-piano timbre clearly audible on mobile speakers
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(freq, t);
+    harmonic.type = "triangle";
+    harmonic.frequency.setValueAtTime(freq * 2, t);
+    harmGain.gain.value = 0.22;
+
+    filter.type = "lowpass";
+    filter.frequency.setValueAtTime(1600, t);
+    filter.frequency.exponentialRampToValueAtTime(520, t + 1.9);
+
+    const peak = noteIdx === 0 ? 0.52 : 0.36;
+    env.gain.setValueAtTime(0.0001, t);
+    env.gain.linearRampToValueAtTime(peak, t + 0.045);
+    env.gain.exponentialRampToValueAtTime(0.001, t + 2.1);
+
+    osc.connect(filter);
+    harmonic.connect(harmGain);
+    harmGain.connect(filter);
+    filter.connect(env);
+    env.connect(this.masterGain);
+
+    osc.start(t);
+    harmonic.start(t);
+    osc.stop(t + 2.2);
+    harmonic.stop(t + 2.2);
+
+    this.step++;
+  }
+
+  start(): boolean {
+    if (typeof window === "undefined") return false;
+    if (this.running) return true;
+
     const AudioCtx =
       window.AudioContext ||
       (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-    if (!AudioCtx) return;
+    if (!AudioCtx) return false;
 
     if (!this.ctx) {
       this.ctx = new AudioCtx();
       this.masterGain = this.ctx.createGain();
-      this.masterGain.gain.value = 0.001;
+      this.masterGain.gain.value = 0.42;
       this.masterGain.connect(this.ctx.destination);
     }
 
-    if (this.ctx.state === "suspended") {
-      this.ctx.resume().catch(() => {});
+    // Synchronous iOS Safari silent-buffer unlock inside user gesture
+    try {
+      const silentBuf = this.ctx.createBuffer(1, 1, 22050);
+      const src = this.ctx.createBufferSource();
+      src.buffer = silentBuf;
+      src.connect(this.ctx.destination);
+      src.start(0);
+    } catch {
+      // ignore
     }
 
     this.running = true;
-    const now = this.ctx.currentTime;
-    this.masterGain?.gain.cancelScheduledValues(now);
-    this.masterGain?.gain.linearRampToValueAtTime(0.18, now + 0.9);
 
-    const playNote = () => {
+    const beginLoop = () => {
       if (!this.running || !this.ctx || !this.masterGain) return;
-      const chordIdx = Math.floor(this.step / 6) % this.chords.length;
-      const noteIdx = this.step % 6;
-      const freq = this.chords[chordIdx][noteIdx];
+      const now = this.ctx.currentTime;
+      this.masterGain.gain.cancelScheduledValues(now);
+      this.masterGain.gain.setValueAtTime(0.02, now);
+      this.masterGain.gain.linearRampToValueAtTime(0.45, now + 0.6);
 
-      const t = this.ctx.currentTime;
-      const osc = this.ctx.createOscillator();
-      const harmonic = this.ctx.createOscillator();
-      const filter = this.ctx.createBiquadFilter();
-      const env = this.ctx.createGain();
-
-      // Warm felt-piano tone (fundamental sine + soft triangle overtone)
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(freq, t);
-      harmonic.type = "triangle";
-      harmonic.frequency.setValueAtTime(freq * 2, t);
-
-      filter.type = "lowpass";
-      filter.frequency.setValueAtTime(1150, t);
-      filter.frequency.exponentialRampToValueAtTime(420, t + 1.8);
-
-      const peak = noteIdx === 0 ? 0.34 : 0.22;
-      env.gain.setValueAtTime(0.0001, t);
-      env.gain.linearRampToValueAtTime(peak, t + 0.055);
-      env.gain.exponentialRampToValueAtTime(0.0008, t + 2.2);
-
-      const harmGain = this.ctx.createGain();
-      harmGain.gain.value = 0.14;
-
-      osc.connect(filter);
-      harmonic.connect(harmGain);
-      harmGain.connect(filter);
-      filter.connect(env);
-      env.connect(this.masterGain);
-
-      osc.start(t);
-      harmonic.start(t);
-      osc.stop(t + 2.3);
-      harmonic.stop(t + 2.3);
-
-      this.step++;
+      this.playSingleNote();
+      if (this.timer !== null) window.clearInterval(this.timer);
+      this.timer = window.setInterval(() => this.playSingleNote(), 560);
     };
 
-    playNote();
-    this.timer = window.setInterval(playNote, 560);
+    if (this.ctx.state === "suspended") {
+      this.ctx
+        .resume()
+        .then(beginLoop)
+        .catch(() => {
+          this.running = false;
+        });
+    } else {
+      beginLoop();
+    }
+
+    return true;
   }
 
   stop() {
@@ -108,7 +137,7 @@ class RomanticPianoFallback {
     if (this.ctx && this.masterGain) {
       const now = this.ctx.currentTime;
       this.masterGain.gain.cancelScheduledValues(now);
-      this.masterGain.gain.linearRampToValueAtTime(0.0001, now + 0.35);
+      this.masterGain.gain.linearRampToValueAtTime(0.0001, now + 0.25);
     }
   }
 }
@@ -118,6 +147,7 @@ export function WeddingMusicPlayer() {
   const { cms } = useCms();
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const pianoRef = useRef<RomanticPianoFallback | null>(null);
+  const playingRef = useRef(false);
   const userPausedRef = useRef(false);
 
   const [playing, setPlaying] = useState(false);
@@ -126,27 +156,34 @@ export function WeddingMusicPlayer() {
   const music = cms.music;
   const isDisabled = pathname?.startsWith("/admin") || !music?.enabled;
 
-  const startPlayback = useCallback(async () => {
-    if (isDisabled) return;
+  const startPlayback = useCallback(() => {
+    if (isDisabled || playingRef.current) return;
 
     if (music.audioUrl && audioRef.current) {
       pianoRef.current?.stop();
-      audioRef.current.volume = 0.36;
-      try {
-        await audioRef.current.play();
+      audioRef.current.volume = 0.45;
+      const p = audioRef.current.play();
+      if (p && typeof p.then === "function") {
+        p.then(() => {
+          playingRef.current = true;
+          setPlaying(true);
+        }).catch(() => {
+          playingRef.current = false;
+          setPlaying(false);
+        });
+      } else {
+        playingRef.current = true;
         setPlaying(true);
-      } catch {
-        setPlaying(false);
       }
       return;
     }
 
-    // Fallback: warm romantic piano waltz synth
     if (!pianoRef.current) {
       pianoRef.current = new RomanticPianoFallback();
     }
-    pianoRef.current.start();
-    setPlaying(true);
+    const ok = pianoRef.current.start();
+    playingRef.current = ok;
+    setPlaying(ok);
   }, [isDisabled, music?.audioUrl]);
 
   const stopPlayback = useCallback(() => {
@@ -154,11 +191,13 @@ export function WeddingMusicPlayer() {
       audioRef.current.pause();
     }
     pianoRef.current?.stop();
+    playingRef.current = false;
     setPlaying(false);
   }, []);
 
-  const togglePlayback = () => {
-    if (playing) {
+  const togglePlayback = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (playingRef.current) {
       userPausedRef.current = true;
       stopPlayback();
     } else {
@@ -167,25 +206,29 @@ export function WeddingMusicPlayer() {
     }
   };
 
-  // Gentle auto-start on first user tap/click anywhere (compliant with Safari/Chrome policies)
+  // Gentle auto-start on first trusted click/touchend outside the player button itself
   useEffect(() => {
     if (isDisabled) {
       stopPlayback();
       return;
     }
 
-    const handleFirstInteraction = () => {
-      if (userPausedRef.current || playing) return;
+    const handleFirstInteraction = (e: Event) => {
+      if (userPausedRef.current || playingRef.current) return;
+      const target = e.target as HTMLElement | null;
+      // Don't double-toggle when the user directly taps the music button!
+      if (target?.closest("#vh-music-player")) return;
       startPlayback();
     };
 
-    window.addEventListener("pointerdown", handleFirstInteraction, { once: true, passive: true });
+    window.addEventListener("touchend", handleFirstInteraction, { passive: true });
+    window.addEventListener("click", handleFirstInteraction, { passive: true });
     return () => {
-      window.removeEventListener("pointerdown", handleFirstInteraction);
+      window.removeEventListener("touchend", handleFirstInteraction);
+      window.removeEventListener("click", handleFirstInteraction);
     };
-  }, [isDisabled, playing, startPlayback, stopPlayback]);
+  }, [isDisabled, startPlayback, stopPlayback]);
 
-  // Clean up on unmount
   useEffect(() => {
     return () => {
       stopPlayback();
@@ -197,10 +240,13 @@ export function WeddingMusicPlayer() {
   return (
     <>
       {music.audioUrl && (
-        <audio ref={audioRef} src={music.audioUrl} loop preload="none" />
+        <audio ref={audioRef} src={music.audioUrl} loop playsInline preload="auto" />
       )}
 
-      <div className="fixed bottom-[78px] left-3 sm:bottom-6 sm:left-6 z-40">
+      <div
+        id="vh-music-player"
+        className="fixed bottom-[78px] left-3 sm:bottom-6 sm:left-6 z-40"
+      >
         <div
           onMouseEnter={() => setExpanded(true)}
           onMouseLeave={() => setExpanded(false)}
@@ -235,7 +281,7 @@ export function WeddingMusicPlayer() {
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
                 <span className="text-[10px] uppercase tracking-[0.2em] text-[#DFC29D] font-medium">
-                  {playing ? "Đang phát" : "Nhạc cưới"}
+                  {playing ? "Đang phát" : "Bật nhạc cưới"}
                 </span>
                 {playing ? (
                   <Volume2 className="h-3 w-3 text-[#DFC29D]" />
