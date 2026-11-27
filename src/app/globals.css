@@ -194,3 +194,28 @@ html.lenis body {
 html[data-vh-intro="done"] #vh-split-curtain {
   display: none !important;
 }
+
+/* Infinite Editorial Marquee (GPU smooth, pauses gracefully on hover) */
+@keyframes editorial-marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.editorial-marquee-track {
+  animation: editorial-marquee-scroll 34s linear infinite;
+  will-change: transform;
+}
+
+.editorial-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editorial-marquee-track {
+    animation: none;
+  }
+}

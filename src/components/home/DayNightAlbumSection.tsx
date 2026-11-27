@@ -125,6 +125,7 @@ export function DayNightAlbumSection() {
               return (
                 <article
                   key={item.id}
+                  data-cursor="view"
                   onClick={() =>
                     setActiveLightbox({
                       code: item.code,

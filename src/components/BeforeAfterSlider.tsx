@@ -42,6 +42,7 @@ export function BeforeAfterSlider({
     <div className="space-y-4">
       <div
         ref={containerRef}
+        data-cursor="drag"
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}

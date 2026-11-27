@@ -221,6 +221,7 @@ export default function GalleryPage() {
                 <motion.article
                   layout
                   key={item.id}
+                  data-cursor="view"
                   initial={{ opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.95 }}

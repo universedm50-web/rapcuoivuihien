@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { useCms } from "@/context/CmsContext";
 import { CurtainReveal, MagneticButton, SplitTextReveal } from "@/components/motion/MotionPrimitives";
+import { AnimatedCounter } from "@/components/motion/LuxuryEnhancements";
 import { EditorialMedia } from "@/components/EditorialMedia";
 
 const COMMITMENTS = [
@@ -98,15 +99,21 @@ export default function AboutPage() {
 
             <div className="grid grid-cols-3 gap-4 pt-4 border-t border-[#C59B6D]/25">
               <div>
-                <div className="font-display text-3xl text-[#C59B6D]">10+</div>
+                <div className="font-display text-3xl text-[#C59B6D]">
+                  <AnimatedCounter target={10} suffix="+" duration={1100} />
+                </div>
                 <div className="text-xs text-[#6E635E] mt-1">Hạng mục tự chủ tại kho</div>
               </div>
               <div>
-                <div className="font-display text-3xl text-[#C59B6D]">500+</div>
+                <div className="font-display text-3xl text-[#C59B6D]">
+                  <AnimatedCounter target={500} suffix="+" duration={1500} />
+                </div>
                 <div className="text-xs text-[#6E635E] mt-1">Gia đình tin tưởng đồng hành</div>
               </div>
               <div>
-                <div className="font-display text-3xl text-[#C59B6D]">100%</div>
+                <div className="font-display text-3xl text-[#C59B6D]">
+                  <AnimatedCounter target={100} suffix="%" duration={1300} />
+                </div>
                 <div className="text-xs text-[#6E635E] mt-1">Cam kết không phát sinh ẩn</div>
               </div>
             </div>

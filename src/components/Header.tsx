@@ -8,6 +8,7 @@ import { ChevronDown, Menu, Phone, Sparkles, X } from "lucide-react";
 import { useCms } from "@/context/CmsContext";
 import { useSmoothScroll } from "./motion/SmoothScrollProvider";
 import { MagneticButton } from "./motion/MotionPrimitives";
+import { ScrollProgressHairline } from "./motion/LuxuryEnhancements";
 
 export function Header() {
   const pathname = usePathname();
@@ -205,6 +206,7 @@ export function Header() {
             </button>
           </div>
         </div>
+        <ScrollProgressHairline />
       </header>
 
       {/* Mobile Luxury Drawer */}

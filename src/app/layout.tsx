@@ -4,6 +4,7 @@ import { readCmsData } from "@/lib/cms";
 import { CmsProvider } from "@/context/CmsContext";
 import { SmoothScrollProvider } from "@/components/motion/SmoothScrollProvider";
 import { SplitCurtainIntro } from "@/components/motion/SplitCurtainIntro";
+import { CustomLuxuryCursor } from "@/components/motion/LuxuryEnhancements";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { StickyActionBar } from "@/components/StickyActionBar";
@@ -41,6 +42,7 @@ export default function RootLayout({
         <CmsProvider initialData={initialCms}>
           <SmoothScrollProvider>
             <SplitCurtainIntro />
+            <CustomLuxuryCursor />
             <Header />
             <main className="min-h-screen">{children}</main>
             <Footer />

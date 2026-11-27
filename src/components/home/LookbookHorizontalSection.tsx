@@ -113,6 +113,7 @@ export function LookbookHorizontalSection() {
           {cms.lookbook.map((slide, index) => (
             <article
               key={slide.id}
+              data-cursor="view"
               onClick={() =>
                 setActiveLightbox({
                   code: slide.code,

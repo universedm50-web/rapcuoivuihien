@@ -7,6 +7,7 @@ import { ArrowDown, ArrowRight, Calculator, Sparkles } from "lucide-react";
 import { useCms } from "@/context/CmsContext";
 import { useSmoothScroll } from "../motion/SmoothScrollProvider";
 import { MagneticButton, SplitTextReveal } from "../motion/MotionPrimitives";
+import { AnimatedCounter } from "../motion/LuxuryEnhancements";
 
 export function HeroCinematic() {
   const { cms } = useCms();
@@ -199,7 +200,9 @@ export function HeroCinematic() {
             className="mt-14 grid grid-cols-3 gap-4 sm:gap-8 max-w-xl border-t border-[#C59B6D]/30 pt-6"
           >
             <div>
-              <div className="font-display text-2xl sm:text-3xl text-[#DFC29D]">10+</div>
+              <div className="font-display text-2xl sm:text-3xl text-[#DFC29D]">
+                <AnimatedCounter target={10} suffix="+" duration={1100} />
+              </div>
               <div className="mt-0.5 text-[11px] sm:text-xs text-[#FAF7F2]/70">
                 Hạng mục cưới & sự kiện
               </div>
@@ -211,7 +214,9 @@ export function HeroCinematic() {
               </div>
             </div>
             <div>
-              <div className="font-display text-2xl sm:text-3xl text-[#DFC29D]">100%</div>
+              <div className="font-display text-2xl sm:text-3xl text-[#DFC29D]">
+                <AnimatedCounter target={100} suffix="%" duration={1350} />
+              </div>
               <div className="mt-0.5 text-[11px] sm:text-xs text-[#FAF7F2]/70">
                 Đúng giờ & minh bạch giá
               </div>

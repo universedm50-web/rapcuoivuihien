@@ -1,5 +1,6 @@
 import React, { Suspense } from "react";
 import { HeroCinematic } from "@/components/home/HeroCinematic";
+import { EditorialMarquee } from "@/components/motion/LuxuryEnhancements";
 import { CoreServicesSection } from "@/components/home/CoreServicesSection";
 import { LookbookHorizontalSection } from "@/components/home/LookbookHorizontalSection";
 import { DayNightAlbumSection } from "@/components/home/DayNightAlbumSection";
@@ -10,6 +11,7 @@ export default function HomePage() {
   return (
     <>
       <HeroCinematic />
+      <EditorialMarquee />
       <CoreServicesSection />
       <LookbookHorizontalSection />
       <DayNightAlbumSection />
