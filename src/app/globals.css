@@ -189,3 +189,8 @@ html.lenis body {
 .lenis.lenis-smooth [data-lenis-prevent] {
   overscroll-behavior: contain;
 }
+
+/* 0ms instant hide for Split Curtain Intro when already played in this session or on /admin */
+html[data-vh-intro="done"] #vh-split-curtain {
+  display: none !important;
+}

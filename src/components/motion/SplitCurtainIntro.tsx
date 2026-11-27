@@ -2,53 +2,48 @@
 
 import React, { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 
 const SESSION_KEY = "vh_split_curtain_seen";
 const EXPO_IN_OUT: [number, number, number, number] = [0.76, 0, 0.24, 1];
 
 export function SplitCurtainIntro() {
   const pathname = usePathname();
-  const [phase, setPhase] = useState<"hidden" | "hold" | "opening" | "done">("hidden");
+  // Start in "hold" (closed curtains) immediately on first paint — 0ms delay!
+  // Inline script in layout.tsx sets data-vh-intro="done" before paint if already seen or on /admin.
+  const [phase, setPhase] = useState<"hold" | "opening" | "done">(() => {
+    if (pathname?.startsWith("/admin")) return "done";
+    return "hold";
+  });
 
   useEffect(() => {
     if (typeof window === "undefined") return;
 
-    // Never show intro on Admin CMS
-    if (pathname?.startsWith("/admin")) {
-      setPhase("done");
-      return;
-    }
-
-    // Respect user reduced-motion preference
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setPhase("done");
-      return;
-    }
-
-    // Play only once per browser session
-    if (sessionStorage.getItem(SESSION_KEY) === "1") {
+    if (
+      pathname?.startsWith("/admin") ||
+      document.documentElement.getAttribute("data-vh-intro") === "done" ||
+      sessionStorage.getItem(SESSION_KEY) === "1" ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      document.documentElement.setAttribute("data-vh-intro", "done");
       setPhase("done");
       return;
     }
 
     sessionStorage.setItem(SESSION_KEY, "1");
-    setPhase("hold");
-
-    // Lock body scroll briefly while curtains present the brand
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
-    // Start splitting curtains left & right at ~0.95s
+    // Crisp, immediate cinematic pacing: brief 0.65s brand showcase -> 0.85s Expo.inOut curtain split
     const openTimer = window.setTimeout(() => {
       setPhase("opening");
-    }, 950);
+    }, 650);
 
-    // Unmount cleanly after ~1.85s total
     const doneTimer = window.setTimeout(() => {
       document.body.style.overflow = prevOverflow;
+      document.documentElement.setAttribute("data-vh-intro", "done");
       setPhase("done");
-    }, 1880);
+    }, 1580);
 
     return () => {
       window.clearTimeout(openTimer);
@@ -57,83 +52,68 @@ export function SplitCurtainIntro() {
     };
   }, [pathname]);
 
-  if (phase === "hidden" || phase === "done") return null;
+  if (phase === "done") return null;
 
   const isOpening = phase === "opening";
 
   return (
-    <AnimatePresence>
-      <div
-        className={`fixed inset-0 z-[200] overflow-hidden ${
-          isOpening ? "pointer-events-none" : "pointer-events-auto"
-        }`}
-        aria-hidden="true"
+    <div
+      id="vh-split-curtain"
+      className={`fixed inset-0 z-[200] overflow-hidden ${
+        isOpening ? "pointer-events-none" : "pointer-events-auto"
+      }`}
+      aria-hidden="true"
+    >
+      {/* LEFT CURTAIN PANEL (#3A322F with Champagne Gold inner seam) */}
+      <motion.div
+        initial={false}
+        animate={{ x: isOpening ? "-100%" : "0%" }}
+        transition={{ duration: 0.88, ease: EXPO_IN_OUT }}
+        className="absolute inset-y-0 left-0 w-1/2 bg-[#3A322F] shadow-[20px_0_60px_rgba(0,0,0,0.45)]"
       >
-        {/* LEFT CURTAIN PANEL (#3A322F with Champagne Gold inner edge) */}
-        <motion.div
-          initial={{ x: "0%" }}
-          animate={{ x: isOpening ? "-100%" : "0%" }}
-          transition={{ duration: 0.92, ease: EXPO_IN_OUT }}
-          className="absolute inset-y-0 left-0 w-1/2 bg-[#3A322F] shadow-[20px_0_60px_rgba(0,0,0,0.45)]"
-        >
-          {/* Subtle warm champagne drape lighting */}
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_right_center,rgba(197,155,109,0.16)_0%,transparent_68%)]" />
-          {/* Champagne gold inner edge seam */}
-          <div className="absolute inset-y-0 right-0 w-[1px] bg-gradient-to-b from-transparent via-[#C59B6D] to-transparent opacity-90" />
-        </motion.div>
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_right_center,rgba(197,155,109,0.18)_0%,transparent_68%)]" />
+        <div className="absolute inset-y-0 right-0 w-[1px] bg-gradient-to-b from-transparent via-[#C59B6D] to-transparent opacity-95" />
+      </motion.div>
 
-        {/* RIGHT CURTAIN PANEL (#3A322F with Champagne Gold inner edge) */}
-        <motion.div
-          initial={{ x: "0%" }}
-          animate={{ x: isOpening ? "100%" : "0%" }}
-          transition={{ duration: 0.92, ease: EXPO_IN_OUT }}
-          className="absolute inset-y-0 right-0 w-1/2 bg-[#3A322F] shadow-[-20px_0_60px_rgba(0,0,0,0.45)]"
-        >
-          {/* Subtle warm champagne drape lighting */}
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_left_center,rgba(197,155,109,0.16)_0%,transparent_68%)]" />
-          {/* Champagne gold inner edge seam */}
-          <div className="absolute inset-y-0 left-0 w-[1px] bg-gradient-to-b from-transparent via-[#C59B6D] to-transparent opacity-90" />
-        </motion.div>
+      {/* RIGHT CURTAIN PANEL (#3A322F with Champagne Gold inner seam) */}
+      <motion.div
+        initial={false}
+        animate={{ x: isOpening ? "100%" : "0%" }}
+        transition={{ duration: 0.88, ease: EXPO_IN_OUT }}
+        className="absolute inset-y-0 right-0 w-1/2 bg-[#3A322F] shadow-[-20px_0_60px_rgba(0,0,0,0.45)]"
+      >
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_left_center,rgba(197,155,109,0.18)_0%,transparent_68%)]" />
+        <div className="absolute inset-y-0 left-0 w-[1px] bg-gradient-to-b from-transparent via-[#C59B6D] to-transparent opacity-95" />
+      </motion.div>
 
-        {/* CENTER BRAND WELCOME EMBLEM (Fades gracefully just as curtains part) */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.94, y: 10 }}
-          animate={
-            isOpening
-              ? { opacity: 0, scale: 1.04, y: -8 }
-              : { opacity: 1, scale: 1, y: 0 }
-          }
-          transition={{
-            duration: isOpening ? 0.38 : 0.65,
-            ease: [0.16, 1, 0.3, 1],
-          }}
-          className="relative z-10 flex h-full w-full flex-col items-center justify-center px-6 text-center"
-        >
-          {/* VH Monogram */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/brand/icon-vh-dark.png"
-            alt="Vui Hiền Monogram"
-            className="h-24 w-24 sm:h-28 sm:w-28 object-contain drop-shadow-[0_8px_24px_rgba(197,155,109,0.3)]"
-          />
+      {/* CENTER BRAND WELCOME EMBLEM (Visible immediately at 0ms, fades smoothly as curtains part) */}
+      <motion.div
+        initial={false}
+        animate={
+          isOpening
+            ? { opacity: 0, scale: 1.05, y: -8 }
+            : { opacity: 1, scale: 1, y: 0 }
+        }
+        transition={{ duration: 0.34, ease: [0.16, 1, 0.3, 1] }}
+        className="relative z-10 flex h-full w-full flex-col items-center justify-center px-6 text-center"
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/brand/icon-vh-dark.png"
+          alt="Vui Hiền Monogram"
+          fetchPriority="high"
+          className="h-24 w-24 sm:h-28 sm:w-28 object-contain drop-shadow-[0_8px_24px_rgba(197,155,109,0.32)]"
+        />
 
-          {/* Thin Champagne Gold Divider drawing outward */}
-          <motion.div
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{ duration: 0.72, delay: 0.12, ease: EXPO_IN_OUT }}
-            className="mt-5 h-[1px] w-28 sm:w-36 origin-center bg-gradient-to-r from-transparent via-[#C59B6D] to-transparent"
-          />
+        <div className="mt-5 h-[1px] w-28 sm:w-36 bg-gradient-to-r from-transparent via-[#C59B6D] to-transparent" />
 
-          {/* Brand Welcome Copy */}
-          <p className="mt-4 font-display text-xl sm:text-2xl tracking-[0.06em] text-[#FAF7F2]">
-            Vui Hiền
-          </p>
-          <p className="mt-1 font-editorial italic text-lg sm:text-xl text-[#DFC29D]">
-            Trọn Vẹn Ngày Hạnh Phúc
-          </p>
-        </motion.div>
-      </div>
-    </AnimatePresence>
+        <p className="mt-4 font-display text-xl sm:text-2xl tracking-[0.06em] text-[#FAF7F2]">
+          Vui Hiền
+        </p>
+        <p className="mt-1 font-editorial italic text-lg sm:text-xl text-[#DFC29D]">
+          Trọn Vẹn Ngày Hạnh Phúc
+        </p>
+      </motion.div>
+    </div>
   );
 }

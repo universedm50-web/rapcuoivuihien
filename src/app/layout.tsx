@@ -22,8 +22,14 @@ export default function RootLayout({
   const initialCms = readCmsData();
 
   return (
-    <html lang="vi">
+    <html lang="vi" suppressHydrationWarning>
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(location.pathname.startsWith('/admin')||sessionStorage.getItem('vh_split_curtain_seen')==='1'||window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.setAttribute('data-vh-intro','done');}}catch(e){}`,
+          }}
+        />
+        <link rel="preload" as="image" href="/brand/icon-vh-dark.png" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
