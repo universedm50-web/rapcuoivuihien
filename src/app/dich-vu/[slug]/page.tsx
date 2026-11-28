@@ -198,7 +198,7 @@ export default function ServiceDetailPage({
                 Khoảng chi phí tham khảo
               </div>
               <div className="mt-1 font-display text-xl text-[#A67E52]">
-                {service.priceDisplay}
+                xxx.xxx ₫ – xxx.xxx ₫
               </div>
               <div className="mt-0.5 text-xs text-[#6E635E]">{service.unitLabel}</div>
             </div>
@@ -308,7 +308,7 @@ export default function ServiceDetailPage({
                   </h3>
                   <p className="mt-1.5 text-xs text-[#6E635E] line-clamp-2">{cs.shortDesc}</p>
                   <div className="mt-4 flex items-center justify-between text-xs font-semibold text-[#C59B6D]">
-                    <span>{cs.priceDisplay.split("(")[0]}</span>
+                    <span>Giá: xxx.xxx ₫</span>
                     <ArrowUpRight className="h-4 w-4" />
                   </div>
                 </Link>

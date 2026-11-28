@@ -69,7 +69,7 @@ export default function ServicesPage() {
                 />
               </div>
               <div className="px-2 pt-2 pb-1 text-[11px] font-medium text-[#A67E52] truncate">
-                {hoveredService.priceDisplay}
+                Giá tham khảo: xxx.xxx ₫
               </div>
             </motion.div>
           )}
@@ -190,7 +190,7 @@ export default function ServicesPage() {
 
                     <div className="mt-6 pt-4 border-t border-[#C59B6D]/20 space-y-3">
                       <div className="text-xs font-semibold text-[#3A322F]">
-                        {svc.priceDisplay}
+                        Giá tham khảo: xxx.xxx ₫
                       </div>
 
                       <div className="flex items-center gap-2.5">

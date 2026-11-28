@@ -80,7 +80,7 @@ export default function PricingPage() {
                 </p>
 
                 <div className="my-6 py-4 border-y border-[#C59B6D]/25">
-                  <div className="font-display text-3xl text-[#A67E52]">{pkg.priceLabel}</div>
+                  <div className="font-display text-3xl text-[#A67E52]">Từ xx.x triệu</div>
                   <div className="mt-1 text-xs text-[#6E635E]">{pkg.priceNote}</div>
                 </div>
 
@@ -173,7 +173,7 @@ export default function PricingPage() {
                                 </div>
                               </div>
                               <div className="shrink-0 font-display text-base font-semibold text-[#A67E52]">
-                                {item.priceRange}
+                                xxx.xxx ₫
                               </div>
                             </div>
                           ))}

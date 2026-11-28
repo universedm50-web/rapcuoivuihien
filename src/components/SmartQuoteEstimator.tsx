@@ -14,7 +14,7 @@ import {
   X,
 } from "lucide-react";
 import { useCms } from "@/context/CmsContext";
-import { buildZaloMessageUrl, formatMillions, formatVnd } from "@/lib/format";
+import { buildZaloMessageUrl } from "@/lib/format";
 import { MagneticButton, SplitTextReveal } from "./motion/MotionPrimitives";
 
 interface SmartQuoteEstimatorProps {
@@ -317,14 +317,6 @@ export function SmartQuoteEstimator({
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       {items.map((svc) => {
                         const checked = selectedIds.includes(svc.id);
-                        const itemMin =
-                          svc.pricingMode === "per_table"
-                            ? svc.basePriceMin + svc.perTablePriceMin * tableCount
-                            : svc.basePriceMin;
-                        const itemMax =
-                          svc.pricingMode === "per_table"
-                            ? svc.basePriceMax + svc.perTablePriceMax * tableCount
-                            : svc.basePriceMax;
 
                         return (
                           <button
@@ -351,7 +343,7 @@ export function SmartQuoteEstimator({
                                 {svc.name}
                               </div>
                               <div className="mt-1 text-[11px] text-[#6E635E]">
-                                {formatMillions(itemMin)} – {formatMillions(itemMax)}
+                                Giá tham khảo: xxx.xxx ₫
                                 {svc.pricingMode === "per_table" ? ` (${tableCount} mâm)` : ""}
                               </div>
                             </div>
@@ -383,10 +375,10 @@ export function SmartQuoteEstimator({
               </span>
             </div>
 
-            {/* Live Budget Display */}
+            {/* Live Budget Display (Prices masked with xxx placeholders) */}
             <div className="py-6 border-b border-[#C59B6D]/25">
               <motion.div
-                key={`${calculation.min}-${calculation.max}`}
+                key={`${calculation.selectedServices.length}-${tableCount}`}
                 initial={{ opacity: 0.5, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.35 }}
@@ -394,13 +386,13 @@ export function SmartQuoteEstimator({
               >
                 {calculation.selectedServices.length > 0 ? (
                   <>
-                    <span className="text-[#DFC29D]">{formatVnd(calculation.min)}</span>
+                    <span className="text-[#DFC29D]">xxx.xxx.xxx ₫</span>
                     <span className="mx-2 text-lg text-[#FAF7F2]/45">–</span>
-                    <span>{formatVnd(calculation.max)}</span>
+                    <span>xxx.xxx.xxx ₫</span>
                   </>
                 ) : (
                   <span className="text-lg text-[#FAF7F2]/60">
-                    Chọn hạng mục bên trái để tính giá
+                    Chọn hạng mục bên trái để nhận báo giá
                   </span>
                 )}
               </motion.div>
@@ -412,7 +404,7 @@ export function SmartQuoteEstimator({
 
               {calculation.hasBundleDiscount && (
                 <div className="mt-3 rounded-xl border border-[#C59B6D]/35 bg-[#C59B6D]/15 px-3.5 py-2 text-xs text-[#DFC29D]">
-                  Đã áp dụng ưu đãi trọn gói (-6%) khi đặt từ 05 hạng mục trở lên.
+                  Áp dụng chính sách ưu đãi trọn gói đặc biệt khi đặt từ 05 hạng mục trở lên.
                 </div>
               )}
 
@@ -532,19 +524,19 @@ export function SmartQuoteEstimator({
                   Cảm ơn {submittedModal.name}!
                 </h3>
                 <p className="mt-2 text-sm text-[#6E635E] leading-relaxed">
-                  Thông tin dự toán ({submittedModal.tables} mâm •{" "}
+                  Thông tin yêu cầu báo giá ({submittedModal.tables} mâm •{" "}
                   <strong className="text-[#3A322F]">
-                    {formatMillions(submittedModal.min)} – {formatMillions(submittedModal.max)}
+                    {submittedModal.items.length} hạng mục đã chọn
                   </strong>
                   ) đã được gửi về hệ thống Vui Hiền. Chuyên viên tư vấn sẽ liên hệ tới số{" "}
-                  <strong>{submittedModal.phone}</strong> trong ít phút.
+                  <strong>{submittedModal.phone}</strong> để gửi bảng báo giá chi tiết trong ít phút.
                 </p>
 
                 <div className="mt-6 flex flex-col sm:flex-row gap-3 w-full">
                   <a
                     href={buildZaloMessageUrl(
                       cms.brand.zaloPhone,
-                      `Chào Vui Hiền, mình là ${submittedModal.name} (${submittedModal.phone}). Mình vừa dự toán ${submittedModal.tables} mâm (${formatMillions(submittedModal.min)} - ${formatMillions(submittedModal.max)}) cho ngày ${submittedModal.date}, gồm: ${submittedModal.items.join(", ")}. Nhờ Vui Hiền gửi mẫu chi tiết nhé!`
+                      `Chào Vui Hiền, mình là ${submittedModal.name} (${submittedModal.phone}). Mình vừa chọn dự toán ${submittedModal.tables} mâm cho ngày ${submittedModal.date}, gồm: ${submittedModal.items.join(", ")}. Nhờ Vui Hiền gửi bảng báo giá chi tiết nhé!`
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
