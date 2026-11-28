@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { Disc3, Pause, Play, Volume2, VolumeX } from "lucide-react";
+import { Pause, Play } from "lucide-react";
 import { useCms } from "@/context/CmsContext";
 
 /**
@@ -245,74 +245,109 @@ export function WeddingMusicPlayer() {
 
       <div
         id="vh-music-player"
-        className="fixed bottom-[78px] left-3 sm:bottom-6 sm:left-6 z-40"
+        className="fixed bottom-[78px] left-3.5 sm:bottom-6 sm:left-6 z-40"
       >
         <div
+          className="relative group"
           onMouseEnter={() => setExpanded(true)}
           onMouseLeave={() => setExpanded(false)}
-          className="glass-dark touch-luxury flex items-center gap-2.5 rounded-full p-1.5 pr-3.5 text-[#FAF7F2] shadow-[0_12px_34px_-8px_rgba(41,35,33,0.55)] transition-all duration-300"
         >
-          {/* Spinning Champagne Vinyl Button */}
+          {/* Subtle desktop hover tooltip showing song title */}
+          {expanded && (
+            <div className="pointer-events-none hidden sm:block absolute bottom-full left-0 mb-2.5 whitespace-nowrap rounded-full border border-[#C59B6D]/55 bg-[#292321]/92 backdrop-blur-md px-3.5 py-1.5 text-[11px] text-[#FAF7F2] shadow-lg">
+              <span className="text-[#DFC29D] mr-1.5">
+                {playing ? "♪ Đang phát:" : "♪ Nhạc cưới:"}
+              </span>
+              <span className="font-editorial italic text-sm">{music.title}</span>
+            </div>
+          )}
+
+          {/* Compact Luxury Heart Vinyl Disc Button */}
           <button
             type="button"
             onClick={togglePlayback}
             aria-label={playing ? "Tắt nhạc nền đám cưới" : "Bật nhạc nền đám cưới"}
-            className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#DFC29D]/70 bg-gradient-to-br from-[#C59B6D] to-[#8F683E] text-[#FAF7F2] shadow-md cursor-pointer"
+            className="touch-luxury relative flex h-12 w-12 sm:h-13 sm:w-13 items-center justify-center cursor-pointer focus:outline-none"
           >
-            <Disc3
-              className={`h-5 w-5 ${playing ? "animate-[spin_6s_linear_infinite]" : ""}`}
-              strokeWidth={1.6}
-            />
-            <span className="absolute -bottom-0.5 -right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#292321] border border-[#C59B6D] text-[#DFC29D]">
+            {/* Soft Champagne heartbeat halo when playing */}
+            {playing && (
+              <span
+                aria-hidden="true"
+                className="animate-ping absolute inset-1.5 rounded-full bg-[#C59B6D]/30"
+                style={{ animationDuration: "2.4s" }}
+              />
+            )}
+
+            {/* Bespoke Heart-Shaped Champagne Vinyl Disc SVG */}
+            <svg
+              viewBox="0 0 64 60"
+              className={`relative z-10 h-12 w-12 sm:h-13 sm:w-13 drop-shadow-[0_8px_20px_rgba(41,35,33,0.45)] transition-transform duration-500 ${
+                playing ? "scale-105" : "scale-100 opacity-90"
+              }`}
+              fill="none"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id="vh-heart-disc-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#4A3D37" />
+                  <stop offset="55%" stopColor="#2F2724" />
+                  <stop offset="100%" stopColor="#1F1917" />
+                </linearGradient>
+                <linearGradient id="vh-heart-disc-rim" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#F0D7B4" />
+                  <stop offset="50%" stopColor="#C59B6D" />
+                  <stop offset="100%" stopColor="#D8A7A7" />
+                </linearGradient>
+              </defs>
+
+              {/* Outer Heart Disc Body */}
+              <path
+                d="M32 54.5C32 54.5 7 39.2 7 21.2C7 12.6 13.8 6 22 6C26.9 6 30.3 8.5 32 11.4C33.7 8.5 37.1 6 42 6C50.2 6 57 12.6 57 21.2C57 39.2 32 54.5 32 54.5Z"
+                fill="url(#vh-heart-disc-bg)"
+                stroke="url(#vh-heart-disc-rim)"
+                strokeWidth="2.2"
+              />
+
+              {/* Delicate Vinyl Grooves rotating inside the heart when playing */}
+              <g
+                className={playing ? "origin-[32px_28px] animate-[spin_7s_linear_infinite]" : ""}
+                opacity="0.55"
+              >
+                <circle
+                  cx="32"
+                  cy="28"
+                  r="14"
+                  stroke="#DFC29D"
+                  strokeWidth="0.7"
+                  strokeDasharray="10 6"
+                />
+                <circle
+                  cx="32"
+                  cy="28"
+                  r="10"
+                  stroke="#D8A7A7"
+                  strokeWidth="0.6"
+                  strokeDasharray="7 5"
+                />
+              </g>
+
+              {/* Center Champagne Gold Disc Label */}
+              <circle
+                cx="32"
+                cy="28"
+                r="7.5"
+                fill="url(#vh-heart-disc-rim)"
+              />
+            </svg>
+
+            {/* Play / Pause micro icon centered on the Champagne label */}
+            <span className="pointer-events-none absolute z-20 flex items-center justify-center text-[#292321] translate-y-[-1px]">
               {playing ? (
-                <Pause className="h-2.5 w-2.5 fill-current" />
+                <Pause className="h-3 w-3 fill-current" />
               ) : (
-                <Play className="h-2.5 w-2.5 ml-0.5 fill-current" />
+                <Play className="h-3 w-3 ml-0.5 fill-current" />
               )}
             </span>
-          </button>
-
-          {/* Song Label + Animated Mini Soundwave */}
-          <button
-            type="button"
-            onClick={togglePlayback}
-            className="flex items-center gap-2 text-left cursor-pointer"
-          >
-            <div className="min-w-0">
-              <div className="flex items-center gap-1.5">
-                <span className="text-[10px] uppercase tracking-[0.2em] text-[#DFC29D] font-medium">
-                  {playing ? "Đang phát" : "Bật nhạc cưới"}
-                </span>
-                {playing ? (
-                  <Volume2 className="h-3 w-3 text-[#DFC29D]" />
-                ) : (
-                  <VolumeX className="h-3 w-3 text-[#FAF7F2]/50" />
-                )}
-              </div>
-              <div
-                className={`font-editorial italic text-sm text-[#FAF7F2] truncate transition-all duration-300 ${
-                  expanded ? "max-w-[200px]" : "max-w-[115px] sm:max-w-[165px]"
-                }`}
-              >
-                {music.title}
-              </div>
-            </div>
-
-            {/* Subtle 3-bar equalizer */}
-            <div className="hidden sm:flex items-end gap-[2.5px] h-3.5 pl-1" aria-hidden="true">
-              {[0.55, 1, 0.72].map((h, i) => (
-                <span
-                  key={i}
-                  className={`w-[2px] rounded-full bg-[#DFC29D] transition-all duration-300 ${
-                    playing ? "animate-pulse" : "opacity-35"
-                  }`}
-                  style={{
-                    height: playing ? `${Math.round(h * 14)}px` : "4px",
-                    animationDelay: `${i * 0.22}s`,
-                  }}
-                />
-              ))}
-            </div>
           </button>
         </div>
       </div>
