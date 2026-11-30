@@ -1,19 +1,19 @@
 {
   "brand": {
-    "brandName": "Vui Hiền",
+    "brandName": "Rạp cưới Vui Hiền",
     "tagline": "Tổ Chức Sự Kiện & Rạp Cưới Cao Cấp",
-    "hotline": "0912 345 678",
-    "hotlineRaw": "0912345678",
-    "zaloPhone": "0912345678",
-    "zaloUrl": "https://zalo.me/0912345678",
+    "hotline": "037 6015556 / 0327954411",
+    "hotlineRaw": "0376015556",
+    "zaloPhone": "0376015556",
+    "zaloUrl": "https://zalo.me/0376015556",
     "email": "lienhe@rapcuoivuihien.vn",
-    "address": "Số 86 Đại Lộ Hòa Bình, Trung Tâm Thành Phố (Cập nhật tại Admin CMS)",
-    "warehouseAddress": "Kho vật tư & Xưởng hoa Vui Hiền — KĐT Nam Thành Phố (Mở cửa xem mẫu trực tiếp)",
+    "address": "Dốc dài Cố Thổ - Lương Sơn - Phú Thọ",
+    "warehouseAddress": "Kho vật tư & Xưởng hoa Rạp cưới Vui Hiền — Dốc dài Cố Thổ - Lương Sơn - Phú Thọ",
     "workingHours": "07:30 – 21:30 tất cả các ngày trong tuần (kể cả Lễ, Tết)",
     "facebookUrl": "https://facebook.com",
     "tiktokUrl": "https://tiktok.com",
-    "mapsEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3724.096814183571!2d105.850176!3d21.028511!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135ab9bd9861ca1%3A0xe7887f7b72ca17a9!2zSOG7kyBIb8OgbiBLaeG6v20!5e0!3m2!1svi!2s!4v1700000000000!5m2!1svi!2s",
-    "mapsDirectionsUrl": "https://maps.google.com/?q=21.028511,105.850176"
+    "mapsEmbedUrl": "https://maps.google.com/maps?q=D%E1%BB%91c%20d%C3%A0i%20C%E1%BB%91%20Th%E1%BB%95%20L%C6%B0%C6%A1ng%20S%C6%A1n%20Ph%C3%BA%20Th%E1%BB%8D&t=&z=15&ie=UTF8&iwloc=&output=embed",
+    "mapsDirectionsUrl": "https://maps.google.com/?q=D%E1%BB%91c+d%C3%A0i+C%E1%BB%91+Th%E1%BB%95+L%C6%B0%C6%A1ng+S%C6%A1n+Ph%C3%BA+Th%E1%BB%8D"
   },
   "hero": {
     "eyebrow": "VUI HIỀN • TỔ CHỨC SỰ KIỆN & RẠP CƯỚI CAO CẤP",

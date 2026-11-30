@@ -226,7 +226,7 @@ export default function AboutPage() {
                 className="px-7 py-3.5 text-xs sm:text-sm font-medium uppercase tracking-[0.14em]"
               >
                 <CalendarCheck className="h-4 w-4 text-[#DFC29D]" />
-                Đặt lịch khảo sát
+                Liên hệ
               </MagneticButton>
             </Link>
           </div>

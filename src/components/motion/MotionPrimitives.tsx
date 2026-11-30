@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef } from "react";
-import { motion, useMotionValue, useSpring } from "framer-motion";
+import { motion, useInView, useMotionValue, useSpring } from "framer-motion";
 import { useSmoothScroll } from "./SmoothScrollProvider";
 
 const LUXURY_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
@@ -25,9 +25,12 @@ export function SplitTextReveal({
 }) {
   const words = text.split(" ");
   const Tag = as;
+  const containerRef = useRef<HTMLHeadingElement>(null);
+  const inView = useInView(containerRef, { once: true, amount: "some" });
+  const shouldReveal = immediate || inView;
 
   return (
-    <Tag className={className} aria-label={text}>
+    <Tag ref={containerRef} className={className} aria-label={text}>
       {words.map((word, idx) => (
         <span
           key={`${word}-${idx}`}
@@ -35,16 +38,11 @@ export function SplitTextReveal({
         >
           <motion.span
             className="inline-block"
-            initial={{ y: "108%", opacity: 0 }}
-            {...(immediate
-              ? { animate: { y: "0%", opacity: 1 } }
-              : {
-                  whileInView: { y: "0%", opacity: 1 },
-                  viewport: { once: true, amount: 0.35 },
-                })}
+            initial={{ y: "100%", opacity: 0 }}
+            animate={shouldReveal ? { y: "0%", opacity: 1 } : { y: "100%", opacity: 0 }}
             transition={{
-              duration: 0.82,
-              delay: delay + idx * 0.042,
+              duration: 0.72,
+              delay: delay + idx * 0.035,
               ease: LUXURY_EASE,
             }}
           >

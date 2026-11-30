@@ -264,7 +264,20 @@ export function LookbookHorizontalSection() {
         </div>
       </div>
 
-      <LightboxModal item={activeLightbox} onClose={() => setActiveLightbox(null)} />
+      <LightboxModal
+        item={activeLightbox}
+        items={cms.lookbook.map((item) => ({
+          code: item.code,
+          title: item.title,
+          subtitle: item.subtitle,
+          tone: item.tone,
+          space: item.space,
+          imageUrl: item.imageUrl,
+          placeholderVariant: item.placeholderVariant,
+        }))}
+        onSelectItem={setActiveLightbox}
+        onClose={() => setActiveLightbox(null)}
+      />
     </section>
   );
 }

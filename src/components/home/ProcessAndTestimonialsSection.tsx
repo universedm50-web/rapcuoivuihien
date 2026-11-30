@@ -75,9 +75,9 @@ export function ProcessAndTestimonialsSection() {
   return (
     <>
       {/* SECTION: 4-Step Accompaniment Process */}
-      <section className="py-24 lg:py-32 bg-[#FAF7F2] border-t border-[#C59B6D]/25">
+      <section className="py-10 lg:py-14 bg-[#FAF7F2] border-t border-[#C59B6D]/25">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
             <div className="max-w-2xl">
               <span className="text-xs font-medium uppercase tracking-[0.28em] text-[#C59B6D]">
                 Quy Trình Chuẩn Mực
@@ -140,9 +140,9 @@ export function ProcessAndTestimonialsSection() {
       </section>
 
       {/* SECTION: Family Testimonials (Blush Pink #D8A7A7 accents + Inertial Slider) */}
-      <section className="py-24 lg:py-28 bg-[#FAF4F2] border-y border-[#D8A7A7]/35 overflow-hidden">
+      <section className="py-10 lg:py-14 bg-[#FAF4F2] border-y border-[#D8A7A7]/35 overflow-hidden">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-8">
             <div className="max-w-2xl">
               <div className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.28em] text-[#B87D7D]">
                 <Quote className="h-4 w-4 text-[#D8A7A7]" strokeWidth={1.6} />

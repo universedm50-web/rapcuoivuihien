@@ -1,7 +1,6 @@
 "use client";
 
-import React, { Suspense } from "react";
-import { useSearchParams } from "next/navigation";
+import React from "react";
 import {
   Clock,
   ExternalLink,
@@ -15,20 +14,6 @@ import {
 import { useCms } from "@/context/CmsContext";
 import { buildZaloMessageUrl } from "@/lib/format";
 import { SplitTextReveal } from "@/components/motion/MotionPrimitives";
-import { SmartQuoteEstimator } from "@/components/SmartQuoteEstimator";
-
-function ContactEstimatorWrapper() {
-  const params = useSearchParams();
-  return (
-    <SmartQuoteEstimator
-      id="du-toan"
-      initialPackageId={params.get("package")}
-      initialServiceSlugOrId={params.get("add")}
-      showNotesField
-      compactHeader
-    />
-  );
-}
 
 export default function ContactPage() {
   const { cms } = useCms();
@@ -158,21 +143,6 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
-
-      {/* Embedded Smart Quote Estimator with Date & Notes */}
-      <div className="border-t border-[#C59B6D]/30 pt-10">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 mb-2">
-          <span className="text-xs font-medium uppercase tracking-[0.28em] text-[#C59B6D]">
-            Gửi Yêu Cầu Dự Toán & Đặt Lịch Khảo Sát
-          </span>
-          <h2 className="mt-2 font-display text-3xl sm:text-4xl text-[#3A322F]">
-            Công Cụ Dự Toán Tự Động & Ghi Chú Mặt Bằng
-          </h2>
-        </div>
-        <Suspense fallback={<div className="py-16" />}>
-          <ContactEstimatorWrapper />
-        </Suspense>
-      </div>
     </div>
   );
 }

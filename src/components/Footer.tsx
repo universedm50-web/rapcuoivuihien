@@ -80,11 +80,6 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/bao-gia" className="hover:text-[#DFC29D] transition-colors">
-                  Bảng gói trọn gói & Giá thuê lẻ
-                </Link>
-              </li>
-              <li>
                 <Link href="/ve-vui-hien" className="hover:text-[#DFC29D] transition-colors">
                   Về thương hiệu Vui Hiền
                 </Link>

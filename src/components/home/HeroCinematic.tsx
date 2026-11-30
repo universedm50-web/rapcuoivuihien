@@ -3,7 +3,7 @@
 import React, { useRef } from "react";
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowDown, ArrowRight, Calculator, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowRight, Phone, Sparkles } from "lucide-react";
 import { useCms } from "@/context/CmsContext";
 import { useSmoothScroll } from "../motion/SmoothScrollProvider";
 import { MagneticButton, SplitTextReveal } from "../motion/MotionPrimitives";
@@ -182,14 +182,15 @@ export function HeroCinematic() {
               </MagneticButton>
             </Link>
 
-            <MagneticButton
-              variant="outline"
-              onClick={() => scrollToTarget("#du-toan", -84)}
-              className="px-7 py-4 text-xs sm:text-sm font-medium uppercase tracking-[0.14em] backdrop-blur-md bg-[#FAF7F2]/5"
-            >
-              <Calculator className="h-4 w-4 text-[#DFC29D]" strokeWidth={1.6} />
-              Dự toán chi phí ngay
-            </MagneticButton>
+            <Link href="/lien-he" className="inline-block">
+              <MagneticButton
+                variant="outline"
+                className="px-7 py-4 text-xs sm:text-sm font-medium uppercase tracking-[0.14em] backdrop-blur-md bg-[#FAF7F2]/5"
+              >
+                <Phone className="h-4 w-4 text-[#DFC29D]" strokeWidth={1.6} />
+                Liên hệ
+              </MagneticButton>
+            </Link>
           </motion.div>
 
           {/* Editorial Credentials Bar */}

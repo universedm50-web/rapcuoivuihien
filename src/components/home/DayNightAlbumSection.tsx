@@ -5,7 +5,6 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, CalendarCheck, Expand, Moon, Play, Sun } from "lucide-react";
 import { useCms } from "@/context/CmsContext";
-import { useSmoothScroll } from "../motion/SmoothScrollProvider";
 import { CurtainReveal, MagneticButton, SplitTextReveal } from "../motion/MotionPrimitives";
 import { EditorialMedia } from "../EditorialMedia";
 import { BeforeAfterSlider } from "../BeforeAfterSlider";
@@ -15,7 +14,6 @@ import { COLOR_TONE_LABELS, GALLERY_CATEGORY_LABELS } from "@/lib/format";
 
 export function DayNightAlbumSection() {
   const { cms } = useCms();
-  const { scrollToTarget } = useSmoothScroll();
   const [spaceMode, setSpaceMode] = useState<SpaceMode>("day");
   const [selectedPairIndex, setSelectedPairIndex] = useState(0);
   const [activeLightbox, setActiveLightbox] = useState<LightboxItem | null>(null);
@@ -36,7 +34,7 @@ export function DayNightAlbumSection() {
 
   return (
     <section
-      className={`relative py-24 lg:py-32 transition-colors duration-700 ease-out ${
+      className={`relative py-10 lg:py-14 transition-colors duration-700 ease-out ${
         isNight
           ? "bg-[#3A322F] text-[#FAF7F2]"
           : "bg-[#FAF7F2] text-[#3A322F]"
@@ -244,7 +242,7 @@ export function DayNightAlbumSection() {
         )}
 
         {/* Section Bottom CTAs */}
-        <div className="mt-14 flex flex-wrap items-center justify-center gap-4">
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
           <Link href="/thu-vien">
             <MagneticButton className="px-7 py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-[0.14em]">
               Xem toàn bộ thư viện
@@ -252,18 +250,33 @@ export function DayNightAlbumSection() {
             </MagneticButton>
           </Link>
 
-          <MagneticButton
-            variant={isNight ? "outline" : "dark"}
-            onClick={() => scrollToTarget("#du-toan", -84)}
-            className="px-7 py-3.5 text-xs sm:text-sm font-medium uppercase tracking-[0.14em]"
-          >
-            <CalendarCheck className="h-4 w-4 text-[#DFC29D]" />
-            Đặt lịch khảo sát mặt bằng
-          </MagneticButton>
+          <Link href="/lien-he">
+            <MagneticButton
+              variant={isNight ? "outline" : "dark"}
+              className="px-7 py-3.5 text-xs sm:text-sm font-medium uppercase tracking-[0.14em]"
+            >
+              <CalendarCheck className="h-4 w-4 text-[#DFC29D]" />
+              Liên hệ
+            </MagneticButton>
+          </Link>
         </div>
       </div>
 
-      <LightboxModal item={activeLightbox} onClose={() => setActiveLightbox(null)} />
+      <LightboxModal
+        item={activeLightbox}
+        items={filteredPhotos.map((photo) => ({
+          code: photo.code,
+          title: photo.title,
+          subtitle: photo.location,
+          tone: photo.tone,
+          space: photo.space,
+          mediaType: photo.mediaType,
+          imageUrl: photo.imageUrl,
+          placeholderVariant: photo.placeholderVariant,
+        }))}
+        onSelectItem={setActiveLightbox}
+        onClose={() => setActiveLightbox(null)}
+      />
     </section>
   );
 }

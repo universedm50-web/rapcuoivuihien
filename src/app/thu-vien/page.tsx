@@ -322,7 +322,21 @@ export default function GalleryPage() {
         </section>
       </div>
 
-      <LightboxModal item={activeLightbox} onClose={() => setActiveLightbox(null)} />
+      <LightboxModal
+        item={activeLightbox}
+        items={filteredItems.map((g) => ({
+          code: g.code,
+          title: g.title,
+          subtitle: g.location,
+          tone: g.tone,
+          space: g.space,
+          mediaType: g.mediaType,
+          imageUrl: g.imageUrl,
+          placeholderVariant: g.placeholderVariant,
+        }))}
+        onSelectItem={setActiveLightbox}
+        onClose={() => setActiveLightbox(null)}
+      />
     </div>
   );
 }

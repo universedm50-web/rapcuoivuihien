@@ -15,7 +15,7 @@ export function formatMillions(amount: number): string {
 export function buildZaloMessageUrl(zaloPhone: string, message: string): string {
   const digits = zaloPhone.replace(/\D/g, "");
   // Zalo supports https://zalo.me/<phone> cleanly on mobile & desktop
-  const base = `https://zalo.me/${digits || "0912345678"}`;
+  const base = `https://zalo.me/${digits || "0376015556"}`;
   if (!message) return base;
   return `${base}?text=${encodeURIComponent(message)}`;
 }

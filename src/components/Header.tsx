@@ -2,19 +2,15 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown, Menu, Phone, Sparkles, X } from "lucide-react";
+import { ChevronDown, Menu, Phone, X } from "lucide-react";
 import { useCms } from "@/context/CmsContext";
-import { useSmoothScroll } from "./motion/SmoothScrollProvider";
-import { MagneticButton } from "./motion/MotionPrimitives";
 import { ScrollProgressHairline } from "./motion/LuxuryEnhancements";
 
 export function Header() {
   const pathname = usePathname();
-  const router = useRouter();
   const { cms } = useCms();
-  const { scrollToTarget } = useSmoothScroll();
 
   const [scrolled, setScrolled] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -37,20 +33,10 @@ export function Header() {
 
   const isHomeTop = pathname === "/" && !scrolled;
 
-  const handleQuickQuote = () => {
-    setMobileOpen(false);
-    if (pathname === "/" || pathname === "/lien-he") {
-      scrollToTarget("#du-toan", -84);
-    } else {
-      router.push("/#du-toan");
-    }
-  };
-
   const navItems = [
     { label: "Trang chủ", href: "/" },
     { label: "Dịch vụ", href: "/dich-vu", hasDropdown: true },
     { label: "Thư viện thực tế", href: "/thu-vien" },
-    { label: "Gói & Báo giá", href: "/bao-gia" },
     { label: "Về Vui Hiền", href: "/ve-vui-hien" },
     { label: "Liên hệ", href: "/lien-he" },
   ];
@@ -184,18 +170,8 @@ export function Header() {
             })}
           </nav>
 
-          {/* Right: Shimmer/Magnetic Quick Quote CTA + Mobile Toggle */}
+          {/* Right: Mobile Toggle */}
           <div className="flex items-center gap-3">
-            <div className="hidden sm:block">
-              <MagneticButton
-                onClick={handleQuickQuote}
-                className="px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em]"
-              >
-                <Sparkles className="h-3.5 w-3.5" strokeWidth={1.7} />
-                Dự toán nhanh
-              </MagneticButton>
-            </div>
-
             <button
               type="button"
               onClick={() => setMobileOpen((v) => !v)}
@@ -274,14 +250,6 @@ export function Header() {
               </div>
 
               <div className="mt-8 space-y-3 border-t border-[#C59B6D]/30 pt-6">
-                <button
-                  type="button"
-                  onClick={handleQuickQuote}
-                  className="btn-shimmer flex w-full items-center justify-center gap-2 rounded-full py-3.5 text-xs font-semibold uppercase tracking-[0.16em]"
-                >
-                  <Sparkles className="h-4 w-4" />
-                  Dự toán nhanh ngay
-                </button>
                 <a
                   href={`tel:${cms.brand.hotlineRaw}`}
                   className="flex w-full items-center justify-center gap-2 rounded-full border border-[#3A322F]/25 py-3 text-sm font-medium text-[#3A322F]"

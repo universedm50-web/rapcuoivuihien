@@ -2,15 +2,14 @@
 
 import React, { use, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import {
   ArrowLeft,
   ArrowUpRight,
-  Calculator,
   CheckCircle2,
   Expand,
   Layers,
   MessageCircle,
+  Phone,
   Ruler,
   Wrench,
 } from "lucide-react";
@@ -26,8 +25,7 @@ export default function ServiceDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = use(params);
-  const router = useRouter();
-  const { cms, addServiceToQuote } = useCms();
+  const { cms } = useCms();
   const [lightbox, setLightbox] = useState<LightboxItem | null>(null);
 
   const service = cms.services.find((s) => s.slug === slug);
@@ -78,11 +76,6 @@ export default function ServiceDetailPage({
           },
         ]),
   ];
-
-  const handleAddToEstimator = () => {
-    addServiceToQuote(service.id);
-    router.push(`/?add=${service.slug}#du-toan`);
-  };
 
   const zaloHref = buildZaloMessageUrl(
     cms.brand.zaloPhone,
@@ -195,10 +188,10 @@ export default function ServiceDetailPage({
 
             <div className="rounded-2xl border border-[#C59B6D]/35 bg-[#FAF7F2] p-4">
               <div className="text-[11px] uppercase tracking-[0.2em] text-[#6E635E]">
-                Khoảng chi phí tham khảo
+                Chi phí & Tư vấn
               </div>
               <div className="mt-1 font-display text-xl text-[#A67E52]">
-                xxx.xxx ₫ – xxx.xxx ₫
+                Liên hệ
               </div>
               <div className="mt-0.5 text-xs text-[#6E635E]">{service.unitLabel}</div>
             </div>
@@ -240,13 +233,12 @@ export default function ServiceDetailPage({
 
             {/* Dual Conversion CTAs */}
             <div className="pt-4 space-y-3">
-              <MagneticButton
-                onClick={handleAddToEstimator}
-                className="w-full py-4 text-xs sm:text-sm font-semibold uppercase tracking-[0.14em]"
-              >
-                <Calculator className="h-4 w-4" />
-                Thêm vào bảng dự toán
-              </MagneticButton>
+              <Link href="/lien-he" className="block">
+                <MagneticButton className="w-full py-4 text-xs sm:text-sm font-semibold uppercase tracking-[0.14em]">
+                  <Phone className="h-4 w-4" />
+                  Liên hệ
+                </MagneticButton>
+              </Link>
 
               <a
                 href={zaloHref}
@@ -278,12 +270,6 @@ export default function ServiceDetailPage({
                   Các Hạng Mục Thường Thuê Kèm
                 </h2>
               </div>
-              <Link
-                href="/bao-gia"
-                className="text-xs font-semibold uppercase tracking-[0.16em] text-[#C59B6D] hover:underline"
-              >
-                Xem ưu đãi gói trọn gói →
-              </Link>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -308,7 +294,7 @@ export default function ServiceDetailPage({
                   </h3>
                   <p className="mt-1.5 text-xs text-[#6E635E] line-clamp-2">{cs.shortDesc}</p>
                   <div className="mt-4 flex items-center justify-between text-xs font-semibold text-[#C59B6D]">
-                    <span>Giá: xxx.xxx ₫</span>
+                    <span>Liên hệ</span>
                     <ArrowUpRight className="h-4 w-4" />
                   </div>
                 </Link>
@@ -318,7 +304,18 @@ export default function ServiceDetailPage({
         )}
       </div>
 
-      <LightboxModal item={lightbox} onClose={() => setLightbox(null)} />
+      <LightboxModal
+        item={lightbox}
+        items={albumSlots.map((slot) => ({
+          code: slot.code,
+          title: slot.label,
+          description: service.fullDesc,
+          imageUrl: slot.url,
+          placeholderVariant: service.placeholderVariant,
+        }))}
+        onSelectItem={setLightbox}
+        onClose={() => setLightbox(null)}
+      />
     </div>
   );
 }
